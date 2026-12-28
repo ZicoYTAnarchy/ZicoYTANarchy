@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZICO404 | IZANARCHY</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    background: #080808;
+    color: white;
+}
+
+/* PAGES AND TRANSITIONS */
+.page {
+    display: none;
+    min-height: 100vh;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 7%;
+    background: #111;
+    border-bottom: 2px solid #e60026;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #e60026;
+}
+
+/* LEFT SIDE BUTTONS */
+.nav-links {
+    position: fixed;
+    top: 50%;
+    left: 18px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 1000;
+}
+
+.nav-links button {
+    min-width: 125px;
+    padding: 14px 15px;
+    background: rgba(20,20,20,0.96);
+    color: white;
+    border: 1px solid #e60026;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.nav-links button:hover {
+    background: #e60026;
+    transform: translateX(8px);
+    box-shadow: 0 0 18px rgba(230,0,38,0.5);
+}
+
+.nav-links button.selected {
+    background: #e60026;
+}
+
+/* ZICO404 HERO */
+.hero {
+    text-align: center;
+    padding: 75px 20px 45px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #e60026;
+}
+
+.hero p {
+    color: #aaa;
+    font-size: 17px;
+}
+
+/* ZICO404 CHANNEL PICTURE */
+.channels {
+    display: flex;
+    justify-content: center;
+    padding: 25px 20px 55px;
+}
+
+.channels a {
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.channels a:hover {
+    transform: translateY(-6px);
+}
+
+.channels img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #e60026;
+    transition: 0.3s;
+}
+
+.channels a:hover img {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #e60026;
+}
+
+.channels h3 {
+    margin-top: 15px;
+    font-size: 19px;
+}
+
+/* VIDEOS */
+.video-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 25px 70px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.section-title span {
+    color: #e60026;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.video-card {
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+    border-color: #e60026;
+}
+
+.video-card iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    display: block;
+}
+
+.video-card h3 {
+    padding: 17px;
+    font-size: 17px;
+}
+
+/* ZICO FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #111;
+    color: #777;
+    border-top: 1px solid #e60026;
+}
+
+/* IZANARCHY SILVER THEME */
+#izanarchy {
+    background: #e9e9ed;
+    color: #24242a;
+}
+
+.izanarchy-nav {
+    background: #f8f8fa;
+    border-bottom: 2px solid #aeb0b8;
+}
+
+.izanarchy-nav .logo {
+    color: #292a30;
+}
+
+.izanarchy-nav .logo span {
+    color: #92949e;
+}
+
+/* IZANARCHY LEFT BUTTONS */
+#izanarchy .nav-links button {
+    color: #35363c;
+    background: rgba(245,245,248,0.97);
+    border-color: #a4a6af;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+#izanarchy .nav-links button:hover,
+#izanarchy .nav-links button.selected {
+    background: #aeb0b8;
+    color: #17171b;
+    box-shadow: 0 0 18px rgba(120,120,130,0.4);
+}
+
+.izanarchy-hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #fff, #dedfe4, #aeb0b8);
+}
+
+.izanarchy-hero h1 {
+    font-size: 65px;
+    letter-spacing: 8px;
+    margin-bottom: 20px;
+    color: #33343b;
+    text-shadow: 2px 3px 5px #aaaab2;
+}
+
+.izanarchy-hero p {
+    color: #666873;
+    font-size: 19px;
+}
+
+.coming-soon {
+    margin-top: 35px;
+    padding: 12px 25px;
+    border: 1px solid #858791;
+    color: #555761;
+    letter-spacing: 4px;
+    font-size: 13px;
+    background: rgba(255,255,255,0.5);
+}
+
+.izanarchy-picture {
+    display: flex;
+    justify-content: center;
+    padding: 0 20px 40px;
+    background: #e9e9ed;
+}
+
+.izanarchy-picture img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #92949e;
+    box-shadow: 0 0 20px #c0c1c9;
+}
+
+#izanarchy footer {
+    background: #f8f8fa;
+    color: #777982;
+    border-top: 1px solid #bfc1c9;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    nav {
+        justify-content: center;
+    }
+
+    .nav-links {
+        left: 8px;
+    }
+
+    .nav-links button {
+        min-width: 105px;
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .izanarchy-hero h1 {
+        font-size: 40px;
+        letter-spacing: 4px;
+    }
+
+    .channels img {
+        width: 125px;
+        height: 125px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page.active {
+        animation: none;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ZICO404 PAGE -->
+<div id="home" class="page active">
+
+    <nav>
+        <div class="logo">ZICO<span>404</span></div>
+    </nav>
+
+    <!-- ZICO404 BUTTONS -->
+    <div class="nav-links">
+        <button id="homeButton"
+                class="selected"
+                onclick="showPage('home')">
+            ZICO404
+        </button>
+
+        <button id="izanarchyButton"
+                onclick="showPage('izanarchy')">
+            IZANARCHY
+        </button>
+    </div>
+
+    <section class="hero">
+        <h1>WELCOME TO <span>ZICO404</span></h1>
+        <p>Minecraft videos, challenges and adventures.</p>
+    </section>
+
+    <section class="channels">
+        <a href="https://www.youtube.com/@Zico404mc"
+           target="_blank"
+           rel="noopener noreferrer">
+            <img src="channel 1.png" alt="ZICO404 channel picture">
+            <h3>ZICO404</h3>
+        </a>
+    </section>
+
+    <section class="video-section">
+        <h2 class="section-title">LATEST <span>VIDEOS</span></h2>
+
+        <div class="video-grid">
+
+            <div class="video-card">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/a4SJ11ZxmYo"
+                    title="I Obtained Minecraft's God Weapon"
+                    allowfullscreen>
+                </iframe>
+                <h3>I Obtained Minecraft's God Weapon</h3>
+            </div>
+
+            <div class="video-card">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/dQMsaVtX_4Q"
+                    title="I Became Minecraft's Greatest Assassin"
+                    allowfullscreen>
+                </iframe>
+                <h3>I Became Minecraft's Greatest Assassin</h3>
+            </div>
+
+            <div class="video-card">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/zoT9zSAxG5A"
+                    title="Got Hunted By Minecraft's GOD Assassin"
+                    allowfullscreen>
+                </iframe>
+                <h3>Got Hunted By Minecraft's GOD Assassin</h3>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        © 2026 ZICO404. All rights reserved.
+    </footer>
+
+</div>
+
+
+<!-- IZANARCHY PAGE -->
+<div id="izanarchy" class="page">
+
+    <nav class="izanarchy-nav">
+        <div class="logo">IZA<span>NARCHY</span></div>
+    </nav>
+
+    <!-- IZANARCHY BUTTONS: ALSO ON THIS PAGE -->
+    <div class="nav-links">
+        <button id="homeButton2"
+                onclick="showPage('home')">
+            ZICO404
+        </button>
+
+        <button id="izanarchyButton2"
+                class="selected"
+                onclick="showPage('izanarchy')">
+            IZANARCHY
+        </button>
+    </div>
+
+    <section class="izanarchy-hero">
+        <h1>IZANARCHY</h1>
+        <p>Something new is coming.</p>
+        <div class="coming-soon">COMING SOON</div>
+    </section>
+
+    <div class="izanarchy-picture">
+        <a href="https://www.youtube.com/@IzAnarchymc"
+           target="_blank"
+           rel="noopener noreferrer">
+            <img src="channel 2.png" alt="IZANARCHY channel picture">
+        </a>
+    </div>
+
+    <footer>
+        © 2026 IZANARCHY. All rights reserved.
+    </footer>
+
+</div>
+
+
+<script>
+function showPage(pageId) {
+
+    const home = document.getElementById('home');
+    const izanarchy = document.getElementById('izanarchy');
+
+    if (pageId === 'home') {
+        izanarchy.classList.remove('active');
+
+        home.classList.remove('active');
+        void home.offsetWidth;
+        home.classList.add('active');
+
+    } else {
+        home.classList.remove('active');
+
+        izanarchy.classList.remove('active');
+        void izanarchy.offsetWidth;
+        izanarchy.classList.add('active');
+    }
+
+    updateButtons(pageId);
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+function updateButtons(pageId) {
+
+    document.getElementById('homeButton').classList.toggle(
+        'selected', pageId === 'home'
+    );
+
+    document.getElementById('izanarchyButton').classList.toggle(
+        'selected', pageId === 'izanarchy'
+    );
+
+    document.getElementById('homeButton2').classList.toggle(
+        'selected', pageId === 'home'
+    );
+
+    document.getElementById('izanarchyButton2').classList.toggle(
+        'selected', pageId === 'izanarchy'
+    );
+}
+</script>
+
+</body>
+</html>
