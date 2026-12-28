@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZICO404 | IZANARCHY</title>
+<title>Creator Hub | ZICO404 · IZANARCHY · PAWAAZ</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -33,6 +33,7 @@ body {
     transition: background .4s, color .4s;
 }
 
+/* IZANARCHY THEME */
 body.izanarchy {
     --bg: #e9eaec;
     --surface: #ffffff;
@@ -43,10 +44,22 @@ body.izanarchy {
     --border: rgba(0,0,0,.09);
 }
 
+/* PAWAAZ THEME */
+body.pawaaz {
+    --bg: #17110d;
+    --surface: #211811;
+    --surface-2: #302219;
+    --text: #f5ede4;
+    --muted: #b7a18e;
+    --accent: #a87548;
+    --border: rgba(255,255,255,.10);
+}
+
 button {
     font: inherit;
 }
 
+/* SIDEBAR */
 .sidebar {
     position: fixed;
     left: 0;
@@ -59,6 +72,7 @@ button {
     display: flex;
     flex-direction: column;
     z-index: 10;
+    transition: background .4s;
 }
 
 .logo {
@@ -129,6 +143,7 @@ button {
     padding: 8px;
 }
 
+/* MAIN CONTENT */
 main {
     margin-left: 220px;
     padding: 55px 7%;
@@ -137,11 +152,11 @@ main {
 
 .page {
     display: none;
-    animation: enter .55s ease both;
 }
 
 .page.active {
     display: block;
+    animation: enter .55s ease both;
 }
 
 @keyframes enter {
@@ -184,6 +199,7 @@ main {
     border-radius: 50%;
 }
 
+/* HERO */
 .hero {
     display: flex;
     align-items: center;
@@ -193,6 +209,7 @@ main {
     border: 1px solid var(--border);
     border-radius: 16px;
     margin-bottom: 55px;
+    transition: background .4s;
 }
 
 .profile-image {
@@ -247,10 +264,7 @@ main {
     opacity: .85;
 }
 
-body.izanarchy .channel-button {
-    color: white;
-}
-
+/* VIDEO SECTION */
 .section-heading {
     display: flex;
     justify-content: space-between;
@@ -335,6 +349,7 @@ footer {
     justify-content: space-between;
 }
 
+/* MOBILE */
 @media (max-width: 850px) {
     .sidebar {
         width: 175px;
@@ -428,6 +443,7 @@ footer {
 
 <body>
 
+<!-- LEFT NAVIGATION -->
 <aside class="sidebar">
     <div class="logo">CREATOR<span>.</span></div>
 
@@ -436,6 +452,7 @@ footer {
     <nav class="nav-links">
         <button id="navZico" class="active" onclick="showPage('zico')">ZICO404</button>
         <button id="navIzanarchy" onclick="showPage('izanarchy')">IZANARCHY</button>
+        <button id="navPawaaz" onclick="showPage('pawaaz')">PAWAAZ</button>
     </nav>
 
     <div class="sidebar-bottom">
@@ -513,7 +530,6 @@ footer {
             <span>© 2026 ZICO404</span>
             <span>CREATED FOR THE COMMUNITY</span>
         </footer>
-
     </section>
 
 
@@ -538,43 +554,95 @@ footer {
 
         <div class="section-heading">
             <div>
-                <h2>About IZANARCHY</h2>
-                <p>Explore the creator's channel</p>
+                <h2>Featured Videos</h2>
+                <p>Selected videos from the channel</p>
             </div>
         </div>
 
-        <div class="video-card">
-            <div class="video-info">
-                <div class="video-number">IZANARCHY</div>
-                <h3>Welcome to the channel</h3>
-                <p>Visit the YouTube channel to discover the latest videos and content.</p>
-                <a class="channel-button" href="https://www.youtube.com/@IzAnarchymc" target="_blank" rel="noopener noreferrer">EXPLORE CHANNEL ↗</a>
-            </div>
+        <div class="video-grid">
+
+            <article class="video-card">
+                <div class="video-frame">
+                    <iframe src="https://www.youtube-nocookie.com/embed/JVj8C97vKcQ" title="Join the DeconnectSMP" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="video-info">
+                    <div class="video-number">VIDEO 01</div>
+                    <h3>Join the DeconnectSMP</h3>
+                    <p>Minecraft SMP</p>
+                </div>
+            </article>
+
         </div>
 
         <footer>
             <span>© 2026 IZANARCHY</span>
             <span>CREATED FOR THE COMMUNITY</span>
         </footer>
+    </section>
 
+
+    <!-- PAWAAZ PAGE -->
+    <section id="pawaaz" class="page">
+
+        <div class="topline">
+            <div class="topline-label">CREATOR PROFILE / 03</div>
+            <div class="status"><span class="status-dot"></span> CREATOR PROFILE</div>
+        </div>
+
+        <div class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">MINECRAFT CONTENT CREATOR</div>
+                <h1>PAWAAZ</h1>
+                <p>Discover the Minecraft content and adventures of PAWAAZ. Visit the official YouTube channel for the latest uploads.</p>
+                <a class="channel-button" href="https://www.youtube.com/@SargePawZ" target="_blank" rel="noopener noreferrer">VISIT YOUTUBE CHANNEL ↗</a>
+            </div>
+        </div>
+
+        <div class="section-heading">
+            <div>
+                <h2>About PAWAAZ</h2>
+                <p>Explore the creator's channel</p>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <div class="video-info">
+                <div class="video-number">PAWAAZ</div>
+                <h3>Welcome to PAWAAZ</h3>
+                <p>Visit the official YouTube channel to discover the latest content.</p>
+                <a class="channel-button" href="https://www.youtube.com/@SargePawZ" target="_blank" rel="noopener noreferrer">EXPLORE CHANNEL ↗</a>
+            </div>
+        </div>
+
+        <footer>
+            <span>© 2026 PAWAAZ</span>
+            <span>CREATED FOR THE COMMUNITY</span>
+        </footer>
     </section>
 
 </main>
 
 <script>
 function showPage(pageId) {
-    const pages = document.querySelectorAll('.page');
-
-    pages.forEach(page => {
+    document.querySelectorAll('.page').forEach(page => {
         page.classList.remove('active');
     });
 
     document.getElementById(pageId).classList.add('active');
 
-    document.body.classList.toggle('izanarchy', pageId === 'izanarchy');
+    document.body.classList.remove('izanarchy', 'pawaaz');
+
+    if (pageId === 'izanarchy') {
+        document.body.classList.add('izanarchy');
+    }
+
+    if (pageId === 'pawaaz') {
+        document.body.classList.add('pawaaz');
+    }
 
     document.getElementById('navZico').classList.toggle('active', pageId === 'zico');
     document.getElementById('navIzanarchy').classList.toggle('active', pageId === 'izanarchy');
+    document.getElementById('navPawaaz').classList.toggle('active', pageId === 'pawaaz');
 
     window.scrollTo({
         top: 0,
