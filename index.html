@@ -7,6 +7,18 @@
 <title>ZICO404 | IZANARCHY</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #090909;
+    --surface: #121212;
+    --surface-2: #191919;
+    --text: #f5f5f5;
+    --muted: #929292;
+    --accent: #e33131;
+    --border: rgba(255,255,255,.09);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -14,334 +26,401 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    overflow-x: hidden;
-    background: #080808;
-    color: white;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background .4s, color .4s;
 }
 
-/* PAGES AND TRANSITIONS */
+body.izanarchy {
+    --bg: #e9eaec;
+    --surface: #ffffff;
+    --surface-2: #f2f3f5;
+    --text: #17191d;
+    --muted: #747982;
+    --accent: #777e88;
+    --border: rgba(0,0,0,.09);
+}
+
+button {
+    font: inherit;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 220px;
+    padding: 32px 22px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 5px 8px 55px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 0 8px 14px;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.nav-links button {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    text-align: left;
+    padding: 14px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.nav-links button:hover {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+.nav-links button.active {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.nav-links button.active::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    padding: 8px;
+}
+
+main {
+    margin-left: 220px;
+    padding: 55px 7%;
+    min-height: 100vh;
+}
+
 .page {
     display: none;
-    min-height: 100vh;
+    animation: enter .55s ease both;
 }
 
 .page.active {
     display: block;
-    animation: fadeIn 0.6s ease;
 }
 
-@keyframes fadeIn {
+@keyframes enter {
     from {
         opacity: 0;
         transform: translateY(12px);
-        filter: blur(5px);
     }
     to {
         opacity: 1;
         transform: translateY(0);
-        filter: blur(0);
     }
 }
 
-/* NAVIGATION */
-nav {
+.topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 48px;
+}
+
+.topline-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.status {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 22px 7%;
-    background: #111;
-    border-bottom: 2px solid #e60026;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
 }
 
-.logo {
-    font-size: 30px;
-    font-weight: bold;
-    letter-spacing: 2px;
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #49b879;
+    border-radius: 50%;
 }
 
-.logo span {
-    color: #e60026;
-}
-
-/* LEFT SIDE BUTTONS */
-.nav-links {
-    position: fixed;
-    top: 50%;
-    left: 18px;
-    transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    z-index: 1000;
-}
-
-.nav-links button {
-    min-width: 125px;
-    padding: 14px 15px;
-    background: rgba(20,20,20,0.96);
-    color: white;
-    border: 1px solid #e60026;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    letter-spacing: 1px;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-}
-
-.nav-links button:hover {
-    background: #e60026;
-    transform: translateX(8px);
-    box-shadow: 0 0 18px rgba(230,0,38,0.5);
-}
-
-.nav-links button.selected {
-    background: #e60026;
-}
-
-/* ZICO404 HERO */
 .hero {
-    text-align: center;
-    padding: 75px 20px 45px;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 38px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 55px;
+}
+
+.profile-image {
+    width: 145px;
+    height: 145px;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
 }
 
 .hero h1 {
-    font-size: 55px;
-    margin-bottom: 15px;
-}
-
-.hero h1 span {
-    color: #e60026;
+    font-size: clamp(32px, 5vw, 52px);
+    letter-spacing: -2.5px;
+    font-weight: 800;
+    margin-bottom: 12px;
 }
 
 .hero p {
-    color: #aaa;
-    font-size: 17px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 470px;
 }
 
-/* ZICO404 CHANNEL PICTURE */
-.channels {
-    display: flex;
-    justify-content: center;
-    padding: 25px 20px 55px;
-}
-
-.channels a {
-    text-align: center;
-    color: white;
+.channel-button {
+    display: inline-flex;
+    margin-top: 23px;
     text-decoration: none;
-    transition: 0.3s;
+    color: white;
+    background: var(--accent);
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform .2s, opacity .2s;
 }
 
-.channels a:hover {
-    transform: translateY(-6px);
+.channel-button:hover {
+    transform: translateY(-2px);
+    opacity: .85;
 }
 
-.channels img {
-    width: 150px;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 3px solid #e60026;
-    transition: 0.3s;
+body.izanarchy .channel-button {
+    color: white;
 }
 
-.channels a:hover img {
-    transform: scale(1.08);
-    box-shadow: 0 0 20px #e60026;
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 23px;
 }
 
-.channels h3 {
-    margin-top: 15px;
-    font-size: 19px;
+.section-heading h2 {
+    font-size: 22px;
+    letter-spacing: -1px;
 }
 
-/* VIDEOS */
-.video-section {
-    max-width: 1200px;
-    margin: auto;
-    padding: 20px 25px 70px;
-}
-
-.section-title {
-    text-align: center;
-    font-size: 30px;
-    margin-bottom: 30px;
-}
-
-.section-title span {
-    color: #e60026;
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
 }
 
 .video-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
 }
 
 .video-card {
-    background: #151515;
-    border: 1px solid #292929;
-    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
     overflow: hidden;
-    transition: 0.3s;
+    transition: transform .25s, border-color .25s;
 }
 
 .video-card:hover {
     transform: translateY(-5px);
-    border-color: #e60026;
+    border-color: var(--accent);
 }
 
-.video-card iframe {
-    width: 100%;
+.video-frame {
+    position: relative;
     aspect-ratio: 16 / 9;
-    border: none;
-    display: block;
+    background: #000;
 }
 
-.video-card h3 {
-    padding: 17px;
-    font-size: 17px;
+.video-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    position: absolute;
+    inset: 0;
 }
 
-/* ZICO FOOTER */
+.video-info {
+    padding: 19px;
+}
+
+.video-number {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.video-info h3 {
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 700;
+}
+
+.video-info p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
 footer {
-    text-align: center;
-    padding: 25px;
-    background: #111;
-    color: #777;
-    border-top: 1px solid #e60026;
-}
-
-/* IZANARCHY SILVER THEME */
-#izanarchy {
-    background: #e9e9ed;
-    color: #24242a;
-}
-
-.izanarchy-nav {
-    background: #f8f8fa;
-    border-bottom: 2px solid #aeb0b8;
-}
-
-.izanarchy-nav .logo {
-    color: #292a30;
-}
-
-.izanarchy-nav .logo span {
-    color: #92949e;
-}
-
-/* IZANARCHY LEFT BUTTONS */
-#izanarchy .nav-links button {
-    color: #35363c;
-    background: rgba(245,245,248,0.97);
-    border-color: #a4a6af;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
-}
-
-#izanarchy .nav-links button:hover,
-#izanarchy .nav-links button.selected {
-    background: #aeb0b8;
-    color: #17171b;
-    box-shadow: 0 0 18px rgba(120,120,130,0.4);
-}
-
-.izanarchy-hero {
-    min-height: 75vh;
+    border-top: 1px solid var(--border);
+    margin-top: 65px;
+    padding-top: 22px;
+    color: var(--muted);
+    font-size: 11px;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 30px;
-    background: linear-gradient(135deg, #fff, #dedfe4, #aeb0b8);
+    justify-content: space-between;
 }
 
-.izanarchy-hero h1 {
-    font-size: 65px;
-    letter-spacing: 8px;
-    margin-bottom: 20px;
-    color: #33343b;
-    text-shadow: 2px 3px 5px #aaaab2;
+@media (max-width: 850px) {
+    .sidebar {
+        width: 175px;
+        padding: 25px 14px;
+    }
+
+    main {
+        margin-left: 175px;
+        padding: 35px 5%;
+    }
+
+    .hero {
+        padding: 25px;
+        gap: 22px;
+    }
+
+    .profile-image {
+        width: 110px;
+        height: 110px;
+    }
 }
 
-.izanarchy-hero p {
-    color: #666873;
-    font-size: 19px;
-}
-
-.coming-soon {
-    margin-top: 35px;
-    padding: 12px 25px;
-    border: 1px solid #858791;
-    color: #555761;
-    letter-spacing: 4px;
-    font-size: 13px;
-    background: rgba(255,255,255,0.5);
-}
-
-.izanarchy-picture {
-    display: flex;
-    justify-content: center;
-    padding: 0 20px 40px;
-    background: #e9e9ed;
-}
-
-.izanarchy-picture img {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #92949e;
-    box-shadow: 0 0 20px #c0c1c9;
-}
-
-#izanarchy footer {
-    background: #f8f8fa;
-    color: #777982;
-    border-top: 1px solid #bfc1c9;
-}
-
-/* MOBILE */
 @media (max-width: 600px) {
-    nav {
-        justify-content: center;
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 17px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+        margin: 0 0 18px;
+    }
+
+    .nav-label,
+    .sidebar-bottom {
+        display: none;
     }
 
     .nav-links {
-        left: 8px;
+        flex-direction: row;
     }
 
     .nav-links button {
-        min-width: 105px;
-        padding: 12px 10px;
-        font-size: 12px;
+        flex: 1;
+        text-align: center;
+        padding: 12px 7px;
+        font-size: 11px;
     }
 
-    .hero h1 {
-        font-size: 38px;
+    main {
+        margin-left: 0;
+        padding: 28px 18px;
     }
 
-    .izanarchy-hero h1 {
-        font-size: 40px;
-        letter-spacing: 4px;
+    .topline {
+        margin-bottom: 28px;
     }
 
-    .channels img {
-        width: 125px;
-        height: 125px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .page.active {
-        animation: none;
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+        gap: 20px;
     }
 
-    * {
-        transition: none !important;
+    .profile-image {
+        width: 105px;
+        height: 105px;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    footer {
+        gap: 10px;
+        flex-direction: column;
     }
 }
 </style>
@@ -349,171 +428,158 @@ footer {
 
 <body>
 
-<!-- ZICO404 PAGE -->
-<div id="home" class="page active">
+<aside class="sidebar">
+    <div class="logo">CREATOR<span>.</span></div>
 
-    <nav>
-        <div class="logo">ZICO<span>404</span></div>
+    <div class="nav-label">NAVIGATION</div>
+
+    <nav class="nav-links">
+        <button id="navZico" class="active" onclick="showPage('zico')">ZICO404</button>
+        <button id="navIzanarchy" onclick="showPage('izanarchy')">IZANARCHY</button>
     </nav>
 
-    <!-- ZICO404 BUTTONS -->
-    <div class="nav-links">
-        <button id="homeButton"
-                class="selected"
-                onclick="showPage('home')">
-            ZICO404
-        </button>
-
-        <button id="izanarchyButton"
-                onclick="showPage('izanarchy')">
-            IZANARCHY
-        </button>
+    <div class="sidebar-bottom">
+        Independent Minecraft creators.<br>
+        Built for the community.
     </div>
+</aside>
 
-    <section class="hero">
-        <h1>WELCOME TO <span>ZICO404</span></h1>
-        <p>Minecraft videos, challenges and adventures.</p>
-    </section>
+<main>
 
-    <section class="channels">
-        <a href="https://www.youtube.com/@Zico404mc"
-           target="_blank"
-           rel="noopener noreferrer">
-            <img src="channel 1.png" alt="ZICO404 channel picture">
-            <h3>ZICO404</h3>
-        </a>
-    </section>
+    <!-- ZICO404 PAGE -->
+    <section id="zico" class="page active">
 
-    <section class="video-section">
-        <h2 class="section-title">LATEST <span>VIDEOS</span></h2>
+        <div class="topline">
+            <div class="topline-label">CREATOR PROFILE / 01</div>
+            <div class="status"><span class="status-dot"></span> CREATOR PROFILE</div>
+        </div>
+
+        <div class="hero">
+            <img class="profile-image" src="channel 1.png" alt="ZICO404 channel picture">
+
+            <div class="hero-content">
+                <div class="eyebrow">MINECRAFT CONTENT CREATOR</div>
+                <h1>ZICO404</h1>
+                <p>Exploring Minecraft through intense challenges, powerful weapons and unforgettable adventures.</p>
+                <a class="channel-button" href="https://www.youtube.com/@Zico404mc" target="_blank" rel="noopener noreferrer">VISIT YOUTUBE CHANNEL ↗</a>
+            </div>
+        </div>
+
+        <div class="section-heading">
+            <div>
+                <h2>Featured Videos</h2>
+                <p>Selected videos from the channel</p>
+            </div>
+        </div>
 
         <div class="video-grid">
 
-            <div class="video-card">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/a4SJ11ZxmYo"
-                    title="I Obtained Minecraft's God Weapon"
-                    allowfullscreen>
-                </iframe>
-                <h3>I Obtained Minecraft's God Weapon</h3>
-            </div>
+            <article class="video-card">
+                <div class="video-frame">
+                    <iframe src="https://www.youtube-nocookie.com/embed/a4SJ11ZxmYo" title="I Obtained Minecraft's God Weapon" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="video-info">
+                    <div class="video-number">VIDEO 01</div>
+                    <h3>I Obtained Minecraft's God Weapon</h3>
+                    <p>Minecraft Adventure</p>
+                </div>
+            </article>
 
-            <div class="video-card">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/dQMsaVtX_4Q"
-                    title="I Became Minecraft's Greatest Assassin"
-                    allowfullscreen>
-                </iframe>
-                <h3>I Became Minecraft's Greatest Assassin</h3>
-            </div>
+            <article class="video-card">
+                <div class="video-frame">
+                    <iframe src="https://www.youtube-nocookie.com/embed/dQMsaVtX_4Q" title="I Became Minecraft's Greatest Assassin" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="video-info">
+                    <div class="video-number">VIDEO 02</div>
+                    <h3>I Became Minecraft's Greatest Assassin</h3>
+                    <p>Minecraft Challenge</p>
+                </div>
+            </article>
 
-            <div class="video-card">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/zoT9zSAxG5A"
-                    title="Got Hunted By Minecraft's GOD Assassin"
-                    allowfullscreen>
-                </iframe>
-                <h3>Got Hunted By Minecraft's GOD Assassin</h3>
-            </div>
+            <article class="video-card">
+                <div class="video-frame">
+                    <iframe src="https://www.youtube-nocookie.com/embed/zoT9zSAxG5A" title="Got Hunted By Minecraft's GOD Assassin" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="video-info">
+                    <div class="video-number">VIDEO 03</div>
+                    <h3>Got Hunted By Minecraft's GOD Assassin</h3>
+                    <p>Minecraft Challenge</p>
+                </div>
+            </article>
 
         </div>
+
+        <footer>
+            <span>© 2026 ZICO404</span>
+            <span>CREATED FOR THE COMMUNITY</span>
+        </footer>
+
     </section>
 
-    <footer>
-        © 2026 ZICO404. All rights reserved.
-    </footer>
 
-</div>
+    <!-- IZANARCHY PAGE -->
+    <section id="izanarchy" class="page">
 
+        <div class="topline">
+            <div class="topline-label">CREATOR PROFILE / 02</div>
+            <div class="status"><span class="status-dot"></span> CREATOR PROFILE</div>
+        </div>
 
-<!-- IZANARCHY PAGE -->
-<div id="izanarchy" class="page">
+        <div class="hero">
+            <img class="profile-image" src="channel 2.png" alt="IZANARCHY channel picture">
 
-    <nav class="izanarchy-nav">
-        <div class="logo">IZA<span>NARCHY</span></div>
-    </nav>
+            <div class="hero-content">
+                <div class="eyebrow">MINECRAFT CONTENT CREATOR</div>
+                <h1>IZANARCHY</h1>
+                <p>Discover Minecraft content, creative gameplay and new adventures from IZANARCHY.</p>
+                <a class="channel-button" href="https://www.youtube.com/@IzAnarchymc" target="_blank" rel="noopener noreferrer">VISIT YOUTUBE CHANNEL ↗</a>
+            </div>
+        </div>
 
-    <!-- IZANARCHY BUTTONS: ALSO ON THIS PAGE -->
-    <div class="nav-links">
-        <button id="homeButton2"
-                onclick="showPage('home')">
-            ZICO404
-        </button>
+        <div class="section-heading">
+            <div>
+                <h2>About IZANARCHY</h2>
+                <p>Explore the creator's channel</p>
+            </div>
+        </div>
 
-        <button id="izanarchyButton2"
-                class="selected"
-                onclick="showPage('izanarchy')">
-            IZANARCHY
-        </button>
-    </div>
+        <div class="video-card">
+            <div class="video-info">
+                <div class="video-number">IZANARCHY</div>
+                <h3>Welcome to the channel</h3>
+                <p>Visit the YouTube channel to discover the latest videos and content.</p>
+                <a class="channel-button" href="https://www.youtube.com/@IzAnarchymc" target="_blank" rel="noopener noreferrer">EXPLORE CHANNEL ↗</a>
+            </div>
+        </div>
 
-    <section class="izanarchy-hero">
-        <h1>IZANARCHY</h1>
-        <p>Something new is coming.</p>
-        <div class="coming-soon">COMING SOON</div>
+        <footer>
+            <span>© 2026 IZANARCHY</span>
+            <span>CREATED FOR THE COMMUNITY</span>
+        </footer>
+
     </section>
 
-    <div class="izanarchy-picture">
-        <a href="https://www.youtube.com/@IzAnarchymc"
-           target="_blank"
-           rel="noopener noreferrer">
-            <img src="channel 2.png" alt="IZANARCHY channel picture">
-        </a>
-    </div>
-
-    <footer>
-        © 2026 IZANARCHY. All rights reserved.
-    </footer>
-
-</div>
-
+</main>
 
 <script>
 function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
 
-    const home = document.getElementById('home');
-    const izanarchy = document.getElementById('izanarchy');
+    pages.forEach(page => {
+        page.classList.remove('active');
+    });
 
-    if (pageId === 'home') {
-        izanarchy.classList.remove('active');
+    document.getElementById(pageId).classList.add('active');
 
-        home.classList.remove('active');
-        void home.offsetWidth;
-        home.classList.add('active');
+    document.body.classList.toggle('izanarchy', pageId === 'izanarchy');
 
-    } else {
-        home.classList.remove('active');
-
-        izanarchy.classList.remove('active');
-        void izanarchy.offsetWidth;
-        izanarchy.classList.add('active');
-    }
-
-    updateButtons(pageId);
+    document.getElementById('navZico').classList.toggle('active', pageId === 'zico');
+    document.getElementById('navIzanarchy').classList.toggle('active', pageId === 'izanarchy');
 
     window.scrollTo({
         top: 0,
         behavior: 'smooth'
     });
-}
-
-function updateButtons(pageId) {
-
-    document.getElementById('homeButton').classList.toggle(
-        'selected', pageId === 'home'
-    );
-
-    document.getElementById('izanarchyButton').classList.toggle(
-        'selected', pageId === 'izanarchy'
-    );
-
-    document.getElementById('homeButton2').classList.toggle(
-        'selected', pageId === 'home'
-    );
-
-    document.getElementById('izanarchyButton2').classList.toggle(
-        'selected', pageId === 'izanarchy'
-    );
 }
 </script>
 
