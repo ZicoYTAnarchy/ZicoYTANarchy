@@ -128,13 +128,14 @@
     .feature-panel p { margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
     .subsection { margin-top: 42px; }
     footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 62px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; letter-spacing: .7px; }
-    @media (max-width: 900px) {
+@media (max-width: 900px) {
       .sidebar { width: 205px; padding-inline: 16px; }
       main { margin-left: 205px; padding-inline: 28px; }
       .hero { grid-template-columns: 125px minmax(0,1fr); gap: 24px; }
       .avatar { width: 125px; border-radius: 18px; font-size: 34px; }
     }
     @media (max-width: 650px) {
+      .continent-grid { grid-template-columns: 1fr; }
       .sidebar { position: sticky; top: 0; inset-inline: 0; width: 100%; height: auto; padding: 13px 16px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
       .brand { margin: 0 0 12px; font-size: 16px; }
       .brand-mark { width: 27px; height: 27px; }
@@ -158,7 +159,21 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
-  </style>
+  
+    .language-picker-wrap { position: relative; z-index: 20; display: flex; flex-direction: column; gap: 9px; }
+    .language-picker-title { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .continent-dropdowns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .continent-dropdown { position: relative; }
+    .continent-dropdown-toggle { display: flex; align-items: center; gap: 16px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--panel); font: inherit; font-size: 13px; cursor: pointer; }
+    .continent-dropdown-toggle:hover, .continent-dropdown-toggle[aria-expanded="true"] { border-color: var(--accent); }
+    .dropdown-chevron { color: var(--muted); }
+    .continent-dropdown-menu { position: absolute; top: calc(100% + 7px); left: 0; z-index: 100; width: min(280px, 85vw); padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 16px 40px rgba(0,0,0,.22); }
+    .continent-dropdown-menu[hidden] { display: none; }
+    .continent-language-label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 11px; }
+    .continent-language-select { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: var(--panel-2); font: inherit; }
+    .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+
+</style>
 </head>
 <body data-theme="zico">
   <div class="shell">
@@ -179,19 +194,64 @@
         <div class="topbar-actions">
           <label class="language-picker" for="languageSelect">
             <span aria-hidden="true">文</span>
-            <select id="languageSelect" aria-label="Choose language">
-              <option value="en">English</option>
-              <option value="fr">Français</option>
-              <option value="de">Deutsch</option>
-              <option value="nl">Nederlands</option>
-              <option value="es">Español</option>
-              <option value="it">Italiano</option>
-              <option value="pl">Polski</option>
-            </select>
+            <div class="language-picker-wrap">
+      <div class="language-picker-title">Choose your language</div>
+      <div class="continent-dropdowns">
+      <div class="continent-dropdown">
+        <button class="continent-dropdown-toggle" type="button" aria-expanded="false">
+          <span>🌍 Europe</span><span class="dropdown-chevron">⌄</span>
+        </button>
+        <div class="continent-dropdown-menu" hidden>
+          <label class="continent-language-label" for="lang-europe">Choose a language</label>
+          <select id="lang-europe" class="continent-language-select">
+            <option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="nl">Nederlands</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="pl">Polski</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="el">Ελληνικά</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="is">Íslenska</option><option value="ga">Gaeilge</option><option value="cy">Cymraeg</option><option value="gd">Gàidhlig</option><option value="mt">Malti</option><option value="lb">Lëtzebuergesch</option><option value="ro">Română</option><option value="hu">Magyar</option><option value="cs">Čeština</option><option value="sk">Slovenčina</option><option value="sl">Slovenščina</option><option value="hr">Hrvatski</option><option value="bs">Bosanski</option><option value="sr">Српски</option><option value="bg">Български</option><option value="mk">Македонски</option><option value="sq">Shqip</option><option value="et">Eesti</option><option value="lv">Latviešu</option><option value="lt">Lietuvių</option><option value="be">Беларуская</option><option value="hy">Հայերեն</option><option value="ka">ქართული</option><option value="ca">Català</option><option value="eu">Euskara (Basque)</option><option value="gl">Galego</option><option value="fy">Frysk (West Frisian)</option><option value="fo">Føroyskt (Faroese)</option><option value="oc">Occitan</option><option value="rm">Rumantsch (Romansh)</option><option value="yi">ייִדיש (Yiddish)</option><option value="tt">Татарча (Tatar)</option><option value="ba">Башҡортса (Bashkir)</option><option value="sco">Scots</option><option value="kw">Kernewek (Cornish)</option><option value="gv">Gaelg (Manx)</option><option value="sc">Sardu (Sardinian)</option><option value="lad">Ladino</option><option value="dsb">Dolnoserbšćina (Lower Sorbian)</option><option value="hsb">Hornjoserbšćina (Upper Sorbian)</option><option value="szl">Ślōnskŏ gŏdka (Silesian)</option><option value="rue">Русиньскый (Rusyn)</option><option value="rom">Romani</option><option value="se">Northern Sami</option>
+          </select>
+        </div>
+      </div>
+      <div class="continent-dropdown">
+        <button class="continent-dropdown-toggle" type="button" aria-expanded="false">
+          <span>🌍 Africa</span><span class="dropdown-chevron">⌄</span>
+        </button>
+        <div class="continent-dropdown-menu" hidden>
+          <label class="continent-language-label" for="lang-africa">Choose a language</label>
+          <select id="lang-africa" class="continent-language-select">
+            <option value="af">Afrikaans</option><option value="am">አማርኛ (Amharic)</option><option value="ar">العربية (Arabic)</option><option value="ber">Tamaziɣt / Berber</option><option value="bem">Ichibemba (Bemba)</option><option value="fon">Fɔngbè (Fon)</option><option value="ha">Hausa</option><option value="ig">Igbo</option><option value="rw">Ikinyarwanda (Kinyarwanda)</option><option value="ln">Lingála (Lingala)</option><option value="lg">Luganda</option><option value="mg">Malagasy</option><option value="ny">Chichewa / Chinyanja</option><option value="om">Afaan Oromoo (Oromo)</option><option value="so">Soomaali (Somali)</option><option value="sn">chiShona (Shona)</option><option value="st">Sesotho</option><option value="sw">Kiswahili (Swahili)</option><option value="ti">ትግርኛ (Tigrinya)</option><option value="ts">Xitsonga (Tsonga)</option><option value="tn">Setswana (Tswana)</option><option value="wo">Wolof</option><option value="xh">isiXhosa (Xhosa)</option><option value="yo">Yorùbá (Yoruba)</option><option value="zu">isiZulu (Zulu)</option><option value="ee">Eʋegbe (Ewe)</option><option value="kri">Krio</option><option value="kab">Taqbaylit (Kabyle)</option><option value="nso">Sepedi (Northern Sotho)</option><option value="ss">siSwati (Swazi)</option><option value="ve">Tshivenḓa (Venda)</option><option value="ak">Akan / Twi</option><option value="ks">Kisii</option>
+          </select>
+        </div>
+      </div>
+      <div class="continent-dropdown">
+        <button class="continent-dropdown-toggle" type="button" aria-expanded="false">
+          <span>🌎 America</span><span class="dropdown-chevron">⌄</span>
+        </button>
+        <div class="continent-dropdown-menu" hidden>
+          <label class="continent-language-label" for="lang-americas">Choose a language</label>
+          <select id="lang-americas" class="continent-language-select">
+            <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="ht">Kreyòl ayisyen (Haitian Creole)</option><option value="qu">Runasimi (Quechua)</option><option value="ay">Aymar aru (Aymara)</option><option value="gn">Avañe’ẽ (Guarani)</option><option value="nah">Nāhuatl</option><option value="yua">Maya Yucateco</option><option value="iu">ᐃᓄᒃᑎᑐᑦ (Inuktitut)</option><option value="cr">ᓀᐦᐃᔭᐍᐏᐣ (Cree)</option><option value="oj">Anishinaabemowin (Ojibwe)</option><option value="chr">ᏣᎳᎩ (Cherokee)</option><option value="nv">Diné bizaad (Navajo)</option><option value="mi">Te Reo Māori</option><option value="haw">ʻŌlelo Hawaiʻi (Hawaiian)</option><option value="kl">Kalaallisut (Greenlandic)</option><option value="pap">Papiamentu</option><option value="jam">Jamaican Patois</option><option value="gcf">Kréyòl Gwadloupéyen</option><option value="gcr">Kréyòl gwiyanè (French Guianese Creole)</option>
+          </select>
+        </div>
+      </div>
+      <div class="continent-dropdown">
+        <button class="continent-dropdown-toggle" type="button" aria-expanded="false">
+          <span>🌏 Asia</span><span class="dropdown-chevron">⌄</span>
+        </button>
+        <div class="continent-dropdown-menu" hidden>
+          <label class="continent-language-label" for="lang-asia">Choose a language</label>
+          <select id="lang-asia" class="continent-language-select">
+            <option value="zh-CN">简体中文 (Chinese, Simplified)</option><option value="zh-TW">繁體中文 (Chinese, Traditional)</option><option value="ja">日本語 (Japanese)</option><option value="ko">한국어 (Korean)</option><option value="hi">हिन्दी (Hindi)</option><option value="bn">বাংলা (Bengali)</option><option value="ur">اردو (Urdu)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="mr">मराठी (Marathi)</option><option value="ne">नेपाली (Nepali)</option><option value="si">සිංහල (Sinhala)</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="ml">മലയാളം (Malayalam)</option><option value="or">ଓଡ଼ିଆ (Odia)</option><option value="as">অসমীয়া (Assamese)</option><option value="th">ไทย (Thai)</option><option value="vi">Tiếng Việt (Vietnamese)</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="jv">Basa Jawa (Javanese)</option><option value="su">Basa Sunda (Sundanese)</option><option value="tl">Filipino / Tagalog</option><option value="ceb">Cebuano</option><option value="my">မြန်မာ (Burmese)</option><option value="km">ខ្មែរ (Khmer)</option><option value="lo">ລາວ (Lao)</option><option value="mn">Монгол (Mongolian)</option><option value="kk">Қазақша (Kazakh)</option><option value="ky">Кыргызча (Kyrgyz)</option><option value="uz">Oʻzbekcha (Uzbek)</option><option value="tg">Тоҷикӣ (Tajik)</option><option value="tk">Türkmençe (Turkmen)</option><option value="az">Azərbaycanca (Azerbaijani)</option><option value="fa">فارسی (Persian)</option><option value="ps">پښتو (Pashto)</option><option value="ku">Kurdî (Kurdish)</option><option value="he">עברית (Hebrew)</option><option value="hy">Հայերեն (Armenian)</option><option value="ka">ქართული (Georgian)</option><option value="bo">བོད་སྐད་ (Tibetan)</option><option value="ug">ئۇيغۇرچە (Uyghur)</option><option value="dz">རྫོང་ཁ (Dzongkha)</option><option value="dv">ދިވެހި (Dhivehi)</option>
+          </select>
+        </div>
+      </div>
+      </div>
+      <select id="languageSelect" aria-label="Selected language" class="sr-only">
+        <option value="en">English</option>
+      </select>
+    </div>
           </label>
           <div class="live-label"><span class="live-dot"></span> <span data-i18n="profileStatus" data-i18n="profileStatus">CREATOR PROFILES</span></div>
         </div>
       </div>
+
+
 
       <section class="page active" id="zico" aria-labelledby="zico-title">
         <div class="hero">
@@ -248,6 +308,17 @@
       </section>
     </main>
   </div>
+  <div id="google_translate_element" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"></div>
+  <script>
+    // Google Translate provides automatic translations for European languages
+    // that do not yet have a hand-written dictionary in this file.
+    function googleTranslateElementInit() {
+      if (window.google && google.translate) {
+        new google.translate.TranslateElement({pageLanguage: 'en', autoDisplay: false}, 'google_translate_element');
+      }
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
   <script>
 
     const languageSelect = document.getElementById('languageSelect');
@@ -353,12 +424,24 @@
     };
 
     function setLanguage(language) {
-      const dictionary = translations[language] || translations.en;
+      const dictionary = translations[language];
       document.documentElement.lang = language;
-      document.querySelectorAll('[data-i18n]').forEach(element => {
-        const key = element.dataset.i18n;
-        if (dictionary[key]) element.textContent = dictionary[key];
-      });
+      if (dictionary) {
+        document.querySelectorAll('[data-i18n]').forEach(element => {
+          const key = element.dataset.i18n;
+          if (dictionary[key]) element.textContent = dictionary[key];
+        });
+      } else {
+        // Use the Google Translate widget for the wider European language list.
+        const tryTranslate = () => {
+          const combo = document.querySelector('.goog-te-combo');
+          if (!combo) return false;
+          combo.value = language;
+          combo.dispatchEvent(new Event('change'));
+          return true;
+        };
+        if (!tryTranslate()) setTimeout(tryTranslate, 900);
+      }
       languageSelect.value = language;
       try { localStorage.setItem('creatorHubLanguage', language); } catch (error) {}
     }
@@ -388,5 +471,51 @@
 
     navButtons.forEach(button => button.addEventListener('click', () => showPage(button.dataset.page)));
   </script>
+
+<script>
+(() => {
+  const hiddenLanguageSelect = document.getElementById('languageSelect');
+  document.querySelectorAll('.continent-dropdown').forEach((dropdown) => {
+    const button = dropdown.querySelector('.continent-dropdown-toggle');
+    const menu = dropdown.querySelector('.continent-dropdown-menu');
+    const languageSelect = dropdown.querySelector('.continent-language-select');
+    const baseLabel = button.querySelector('span').textContent;
+
+    button.addEventListener('click', () => {
+      const open = menu.hidden;
+      document.querySelectorAll('.continent-dropdown-menu').forEach((other) => {
+        other.hidden = true;
+        other.parentElement.querySelector('.continent-dropdown-toggle').setAttribute('aria-expanded', 'false');
+      });
+      menu.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+    });
+
+    languageSelect.addEventListener('change', () => {
+      const selected = languageSelect.options[languageSelect.selectedIndex];
+      hiddenLanguageSelect.innerHTML = '';
+      const option = document.createElement('option');
+      option.value = languageSelect.value;
+      option.textContent = selected.textContent;
+      option.selected = true;
+      hiddenLanguageSelect.appendChild(option);
+      hiddenLanguageSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      button.querySelector('span').textContent = baseLabel + ' · ' + selected.textContent;
+      menu.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.continent-dropdown')) {
+      document.querySelectorAll('.continent-dropdown-menu').forEach((menu) => {
+        menu.hidden = true;
+        menu.parentElement.querySelector('.continent-dropdown-toggle').setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
