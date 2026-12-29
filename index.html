@@ -23,6 +23,19 @@
       --shadow: 0 24px 70px rgba(0,0,0,.28);
       --radius: 22px;
     }
+
+    body[data-theme="zico"] {
+      color-scheme: dark;
+      --bg: #09090b;
+      --panel: #121214;
+      --panel-2: #1b1b1f;
+      --text: #f5f5f5;
+      --muted: #a0a0a8;
+      --accent: #ff3434;
+      --accent-soft: rgba(255,52,52,.13);
+      --line: rgba(255,52,52,.2);
+      --shadow: 0 26px 80px rgba(0,0,0,.48);
+    }
     body[data-theme="izanarchy"] {
       color-scheme: light;
       --bg: #edf0f4;
@@ -207,15 +220,99 @@
     .continent-language-select { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: var(--panel-2); font: inherit; }
     .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
 
+
+    /* ALT DESIGN — dark broadcast / neon-lime creator studio */
+    :root {
+      --bg: #080b0a;
+      --panel: #101613;
+      --panel-2: #17211b;
+      --text: #f2f7f1;
+      --muted: #91a096;
+      --accent: #b7ff3c;
+      --accent-soft: rgba(183,255,60,.11);
+      --line: rgba(183,255,60,.16);
+      --shadow: 0 26px 80px rgba(0,0,0,.42);
+      --radius: 8px;
+    }
+    body[data-theme="izanarchy"] {
+      color-scheme: dark;
+      --bg: #080b0a; --panel: #101613; --panel-2: #17211b;
+      --text: #f2f7f1; --muted: #91a096; --accent: #36e0b0;
+      --accent-soft: rgba(54,224,176,.11); --line: rgba(54,224,176,.18);
+      --shadow: 0 26px 80px rgba(0,0,0,.42);
+    }
+    body[data-theme="pawaaz"] {
+      --bg: #0c0a08; --panel: #17120e; --panel-2: #211a13;
+      --text: #fff5e9; --muted: #b8a58f; --accent: #ffad52;
+      --accent-soft: rgba(255,173,82,.12); --line: rgba(255,173,82,.2);
+    }
+    body { background-image: radial-gradient(ellipse at 75% -15%, var(--accent-soft), transparent 42%); }
+    .sidebar {
+      width: 224px; padding: 28px 17px; background: rgba(10,14,12,.94);
+      border-right: 1px solid var(--line); backdrop-filter: blur(18px);
+    }
+    .brand { margin: 2px 8px 76px; font-size: 17px; letter-spacing: 1.4px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 6px; color: #080b0a; background: var(--accent); font-weight: 900; }
+    .nav-caption { letter-spacing: 2.8px; }
+    .nav { gap: 7px; }
+    .nav button { border-radius: 6px; padding: 14px 11px; text-transform: uppercase; letter-spacing: .7px; font-size: 11px; }
+    .nav button[aria-current="page"] { color: var(--accent); background: var(--accent-soft); border-color: var(--line); box-shadow: inset 3px 0 var(--accent); }
+    .nav-index { font-size: 10px; }
+    main { margin-left: 224px; padding: 34px clamp(22px,5vw,76px) 42px; }
+    .topbar { margin-bottom: 30px; }
+    .breadcrumb { letter-spacing: 2.5px; }
+    .live-label { text-transform: uppercase; letter-spacing: 1px; font-size: 9px; }
+    .hero {
+      min-height: 285px; grid-template-columns: 190px minmax(0,1fr); gap: 36px;
+      padding: clamp(26px,4vw,52px); border-radius: 8px;
+      background: linear-gradient(115deg, var(--panel) 0%, color-mix(in srgb, var(--panel) 78%, var(--accent) 22%) 100%);
+      box-shadow: var(--shadow); margin-bottom: 48px;
+    }
+    .hero::after { width: 390px; height: 390px; right: -170px; top: -230px; border: 1px solid var(--line); background: transparent; box-shadow: 0 0 0 35px var(--accent-soft), 0 0 0 70px rgba(255,255,255,.015); }
+    .avatar { width: 190px; border-radius: 6px; border: 2px solid var(--accent); box-shadow: 12px 12px 0 var(--accent-soft); }
+    .eyebrow { letter-spacing: 3px; font-size: 9px; }
+    h1 { font-size: clamp(42px,5.6vw,76px); letter-spacing: -4px; text-transform: uppercase; }
+    .hero-copy p { max-width: 590px; font-size: 13px; }
+    .primary-link { border-radius: 4px; color: #080b0a; font-size: 10px; letter-spacing: 1px; padding: 14px 18px; text-transform: uppercase; }
+    .section-head { border-bottom: 1px solid var(--line); padding-bottom: 15px; margin-bottom: 18px; }
+    .section-head h2 { font-size: 21px; text-transform: uppercase; letter-spacing: -.3px; }
+    .section-kicker { color: var(--accent); letter-spacing: 2px; font-size: 9px; }
+    .video-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+    .video-card { border-radius: 7px; background: var(--panel); border-color: var(--line); }
+    .video-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 18px 48px rgba(0,0,0,.3); }
+    .video-frame { aspect-ratio: 16/9; }
+    .video-info { padding: 17px 18px 19px; }
+    .video-number { letter-spacing: 2px; font-size: 8px; }
+    .video-info h3 { font-size: 16px; }
+    .video-info p { font-size: 10px; }
+    .teaser-card .video-frame img { filter: saturate(.92) contrast(1.04); }
+    .teaser-badge { top: 13px !important; left: 13px !important; border-radius: 3px !important; color: #080b0a !important; background: var(--accent) !important; border: 0 !important; letter-spacing: 1.3px !important; }
+    .feature-panel { border-radius: 7px; border-color: var(--line); }
+    footer { border-color: var(--line); letter-spacing: 1.5px; }
+    @media (max-width: 900px) {
+      .sidebar { width: 190px; }
+      main { margin-left: 190px; }
+      .hero { grid-template-columns: 135px minmax(0,1fr); gap: 25px; }
+      .avatar { width: 135px; }
+    }
+    @media (max-width: 650px) {
+      .sidebar { width: 100%; }
+      main { margin-left: 0; }
+      .hero { grid-template-columns: 1fr; min-height: 0; }
+      .avatar { width: 104px; }
+      .video-grid { grid-template-columns: 1fr; }
+    }
+
 </style>
 </head>
 <body data-theme="zico">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="shell">
     <aside class="sidebar" aria-label="Creator navigation">
       <div class="brand">
         <span class="brand-mark">C</span><span>CREATOR<span>.</span></span>
         <button class="language-trigger" id="languageTrigger" type="button" aria-label="Choose language" aria-expanded="false">文</button>
-        <div class="language-panel" id="languagePanel">
+        <div class="language-panel" id="languagePanel" aria-label="Language selection">
           <label class="language-picker" for="languageSelect">
             <span aria-hidden="true">文</span>
             <div class="language-picker-wrap">
@@ -282,12 +379,12 @@
       <div class="side-note"><strong><span data-i18n="independent">Independent creators.</span></strong><span data-i18n="tagline">Minecraft worlds, challenges and stories.</span><br><span data-i18n="community">Built for the community.</span></div>
     </aside>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <div class="topbar">
         <div class="breadcrumb"><span data-i18n="breadcrumb">Creator hub</span> <span aria-hidden="true">/</span> <span id="crumb">ZICO404</span></div>
         <div class="topbar-actions">
 
-          <div class="live-label"><span class="live-dot"></span> <span data-i18n="profileStatus" data-i18n="profileStatus">CREATOR PROFILES</span></div>
+          <div class="live-label"><span class="live-dot"></span> <span data-i18n="profileStatus">CREATOR PROFILES</span></div>
         </div>
       </div>
 
@@ -309,7 +406,7 @@
           <article class="video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/dQMsaVtX_4Q" title="I Became Minecraft's Greatest Assassin" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-info"><div class="video-number"><span data-i18n="video02">VIDEO 02</span></div><h3>I Became Minecraft's Greatest Assassin</h3><p><span data-i18n="minecraftChallenge">Minecraft Challenge</span></p></div></article>
           <article class="video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/zoT9zSAxG5A" title="Got Hunted By Minecraft's GOD Assassin" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-info"><div class="video-number"><span data-i18n="video03">VIDEO 03</span></div><h3>Got Hunted By Minecraft's GOD Assassin</h3><p>Minecraft Challenge</p></div></article>
         </div>
-        <footer><span>© 2026 ZICO404</span><span><span data-i18n="madeForCommunity">MADE FOR THE COMMUNITY</span></span></footer>
+        <footer><span>© <span class="current-year"></span> ZICO404</span><span><span data-i18n="madeForCommunity">MADE FOR THE COMMUNITY</span></span></footer>
       </section>
 
       <section class="page" id="izanarchy" aria-labelledby="izanarchy-title">
@@ -325,11 +422,9 @@
         <div class="section-head"><div><h2><span data-i18n="featuredVideo">Featured video</span></h2><p><span data-i18n="izanaVideoIntro">Jump into the latest featured adventure.</span></p></div><span class="section-kicker">01 / WATCH</span></div>
         <div class="video-grid">
           <article class="video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/JVj8C97vKcQ" title="Join the DeconnectSMP" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-info"><div class="video-number">VIDEO 01</div><h3>Join the DeconnectSMP</h3><p><span data-i18n="minecraftSmp">Minecraft SMP</span></p></div></article>
+          <article class="video-card teaser-card"><div class="video-frame"><img src="Early.png" alt="Early feature artwork — teaser preview" loading="lazy"><span class="teaser-badge">TEASER · COMING SOON</span></div><div class="video-info"><div class="video-number">IZANARCHY · TEASER</div><h3>Early</h3><p><span data-i18n="earlyIntro">A featured moment from IZANARCHY.</span></p></div></article>
         </div>
-        <div class="subsection"><div class="section-head"><div><h2>Early</h2><p><span data-i18n="earlyIntro">A featured moment from IZANARCHY.</span></p></div><span class="section-kicker"><span data-i18n="archive">ARCHIVE</span></span></div>
-          <article class="video-card"><div class="video-frame"><img src="Early.png" alt="Early feature artwork — teaser preview" loading="lazy"><span class="teaser-badge">TEASER · COMING SOON</span></div><div class="video-info"><div class="video-number">IZANARCHY</div><h3>Early</h3></div></article>
-        </div>
-        <footer><span>© 2026 IZANARCHY</span><span>MADE FOR THE COMMUNITY</span></footer>
+        <footer><span>© <span class="current-year"></span> IZANARCHY</span><span>MADE FOR THE COMMUNITY</span></footer>
       </section>
 
       <section class="page" id="pawaaz" aria-labelledby="pawaaz-title">
@@ -344,7 +439,7 @@
         </div>
         <div class="section-head"><div><h2><span data-i18n="aboutPawaaz">About PAWAAZ</span></h2><p><span data-i18n="exploreCreator">Explore the creator's channel.</span></p></div><span class="section-kicker"><span data-i18n="theCreator">THE CREATOR</span></span></div>
         <div class="feature-panel"><div class="video-number"><span data-i18n="welcomePawaaz">WELCOME TO PAWAAZ</span></div><h3><span data-i18n="pawaazHeadline">Your next Minecraft adventure starts here.</span></h3><p><span data-i18n="pawaazBio">Head over to the official channel to explore the latest videos, discover new uploads and follow along with the journey.</span></p><p style="margin-top:20px"><a class="primary-link" href="https://www.youtube.com/@SargePawZ" target="_blank" rel="noopener noreferrer"><span data-i18n="exploreChannel">EXPLORE CHANNEL</span> <span aria-hidden="true">↗</span></a></p></div>
-        <footer><span>© 2026 PAWAAZ</span><span>MADE FOR THE COMMUNITY</span></footer>
+        <footer><span>© <span class="current-year"></span> PAWAAZ</span><span>MADE FOR THE COMMUNITY</span></footer>
       </section>
     </main>
   </div>
@@ -360,6 +455,10 @@
   </script>
   <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
   <script>
+
+    document.querySelectorAll('.current-year').forEach(node => {
+      node.textContent = new Date().getFullYear();
+    });
 
     const languageSelect = document.getElementById('languageSelect');
     const translations = {
@@ -504,6 +603,17 @@
         languageTrigger.setAttribute('aria-expanded', 'false');
       }
     });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        languagePanel.classList.remove('open');
+        languageTrigger.setAttribute('aria-expanded', 'false');
+        languageTrigger.focus();
+        document.querySelectorAll('.continent-dropdown-menu').forEach(menu => {
+          menu.hidden = true;
+          menu.parentElement.querySelector('.continent-dropdown-toggle')?.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
 
     const navButtons = [...document.querySelectorAll('.nav button')];
     const pages = [...document.querySelectorAll('.page')];
@@ -520,7 +630,13 @@
       });
       document.body.dataset.theme = pageId;
       crumb.textContent = pageId.toUpperCase();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const pageTitle = selected.querySelector('h1')?.textContent?.trim() || 'Creator Hub';
+      document.title = `${pageTitle} — Creator Hub`;
+      const themeColor = getComputedStyle(document.body).getPropertyValue('--bg').trim();
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor);
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      selected.setAttribute('tabindex', '-1');
+      selected.focus({ preventScroll: true });
     }
 
     navButtons.forEach(button => button.addEventListener('click', () => showPage(button.dataset.page)));
