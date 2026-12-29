@@ -303,6 +303,17 @@
       .video-grid { grid-template-columns: 1fr; }
     }
 
+
+    .nav { grid-template-columns: 1fr; }
+    #community .hero { margin-bottom: 22px; }
+    #community input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+    #community button:disabled { opacity: .55; cursor: wait !important; }
+    .chat-message { padding: 11px 13px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); overflow-wrap: anywhere; }
+    .chat-message strong { color: var(--accent); font-size: 12px; }
+    .chat-message time { margin-left: 9px; color: var(--muted); font-size: 10px; }
+    .chat-message p { margin: 6px 0 0; white-space: pre-wrap; font-size: 13px; line-height: 1.5; }
+    @media (max-width:650px) { .nav { grid-template-columns: repeat(4,minmax(0,1fr)); } .nav button { font-size:9px; } #messageForm { flex-direction:column; } #messageForm button { justify-content:center; } }
+
 </style>
 </head>
 <body data-theme="zico">
@@ -375,6 +386,7 @@
         <button type="button" data-page="zico" aria-current="page"><span class="nav-index">01</span> ZICO404</button>
         <button type="button" data-page="izanarchy"><span class="nav-index">02</span> IZANARCHY</button>
         <button type="button" data-page="pawaaz"><span class="nav-index">03</span> PAWAAZ</button>
+        <button type="button" data-page="community"><span class="nav-index">04</span> COMMUNITY</button>
       </nav>
       <div class="side-note"><strong><span data-i18n="independent">Independent creators.</span></strong><span data-i18n="tagline">Minecraft worlds, challenges and stories.</span><br><span data-i18n="community">Built for the community.</span></div>
     </aside>
@@ -440,6 +452,47 @@
         <div class="section-head"><div><h2><span data-i18n="aboutPawaaz">About PAWAAZ</span></h2><p><span data-i18n="exploreCreator">Explore the creator's channel.</span></p></div><span class="section-kicker"><span data-i18n="theCreator">THE CREATOR</span></span></div>
         <div class="feature-panel"><div class="video-number"><span data-i18n="welcomePawaaz">WELCOME TO PAWAAZ</span></div><h3><span data-i18n="pawaazHeadline">Your next Minecraft adventure starts here.</span></h3><p><span data-i18n="pawaazBio">Head over to the official channel to explore the latest videos, discover new uploads and follow along with the journey.</span></p><p style="margin-top:20px"><a class="primary-link" href="https://www.youtube.com/@SargePawZ" target="_blank" rel="noopener noreferrer"><span data-i18n="exploreChannel">EXPLORE CHANNEL</span> <span aria-hidden="true">↗</span></a></p></div>
         <footer><span>© <span class="current-year"></span> PAWAAZ</span><span>MADE FOR THE COMMUNITY</span></footer>
+      </section>
+      <section class="page" id="community" aria-labelledby="community-title">
+        <div class="hero" style="grid-template-columns:1fr;min-height:0">
+          <div class="hero-copy">
+            <div class="eyebrow">THE CREATOR COLLECTIVE</div>
+            <h1 id="community-title">COMMUNITY CHAT</h1>
+            <p>Talk Minecraft, share your builds and meet the Creator Hub community. You need an account to read or send messages. Usernames are unique and permanent.</p>
+          </div>
+        </div>
+        <section class="feature-panel" id="authPanel" aria-labelledby="authHeading">
+          <div class="video-number">MEMBER ACCESS</div>
+          <h3 id="authHeading">Create your account</h3>
+          <p id="authIntro" style="margin-bottom:18px">Choose your permanent username. Once registered, it cannot be changed.</p>
+          <form id="authForm" style="display:grid;gap:12px;max-width:480px">
+            <label style="display:grid;gap:6px;font-size:12px;color:var(--muted)">Username <input id="usernameInput" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" placeholder="YourUniqueName" required style="padding:13px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);color:var(--text)"></label>
+            <label style="display:grid;gap:6px;font-size:12px;color:var(--muted)">Email <input id="emailInput" type="email" autocomplete="email" required placeholder="you@example.com" style="padding:13px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);color:var(--text)"></label>
+            <label style="display:grid;gap:6px;font-size:12px;color:var(--muted)">Password <input id="passwordInput" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters" style="padding:13px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);color:var(--text)"></label>
+            <div style="display:flex;flex-wrap:wrap;gap:9px">
+              <button class="primary-link" id="registerButton" type="submit" style="border:0;cursor:pointer">CREATE ACCOUNT</button>
+              <button class="primary-link" id="loginButton" type="submit" hidden style="background:var(--accent);color:#080b0a;border:0;cursor:pointer">LOG IN</button>
+              <button class="primary-link" id="switchModeButton" type="button" style="background:var(--panel-2);color:var(--text);border:1px solid var(--line);cursor:pointer">LOG IN INSTEAD</button>
+            </div>
+          </form>
+          <p id="authStatus" role="status" aria-live="polite" style="margin-top:14px"></p>
+        </section>
+        <section class="feature-panel" id="chatPanel" hidden aria-labelledby="chatHeading" style="margin-top:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div><div class="video-number">LIVE COMMUNITY</div><h3 id="chatHeading">Global chat</h3><p id="signedInAs" style="margin:0"></p></div>
+            <button id="logoutButton" type="button" class="primary-link" style="border:1px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer">LOG OUT</button>
+          </div>
+          <div id="messageList" aria-live="polite" aria-label="Chat messages" style="display:flex;flex-direction:column;gap:10px;max-height:430px;overflow:auto;margin:22px 0;padding:14px;border:1px solid var(--line);background:var(--panel-2);border-radius:6px">
+            <p style="color:var(--muted)">Loading messages…</p>
+          </div>
+          <form id="messageForm" style="display:flex;gap:9px;align-items:stretch">
+            <label class="sr-only" for="messageInput">Write a message</label>
+            <input id="messageInput" maxlength="500" autocomplete="off" placeholder="Write a message…" required style="flex:1;min-width:0;padding:13px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);color:var(--text)">
+            <button class="primary-link" id="sendButton" type="submit" style="border:0;cursor:pointer">SEND</button>
+          </form>
+          <p id="chatStatus" role="status" aria-live="polite" style="margin-top:10px"></p>
+        </section>
+        <footer><span>CREATOR HUB COMMUNITY</span><span>BE KIND · PLAY FAIR</span></footer>
       </section>
     </main>
   </div>
@@ -685,6 +738,194 @@
     }
   });
 })();
+</script>
+
+
+<script type="module">
+  // 1) Create a Firebase project and paste its web-app config below.
+  // 2) Enable Authentication > Email/Password and create a Firestore database.
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, deleteUser } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+  import { getFirestore, doc, runTransaction, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+
+  const firebaseConfig = {
+    apiKey: 'AIzaSyDz4DLbXU0Zvw1j4l9MjxZ17oEL5jHP2I0',
+    authDomain: 'crearot-hub.firebaseapp.com',
+    projectId: 'crearot-hub',
+    appId: '1:51313716785:web:9c23521729843163592f10'
+  };
+
+  const authPanel = document.getElementById('authPanel');
+  const chatPanel = document.getElementById('chatPanel');
+  const authForm = document.getElementById('authForm');
+  const authStatus = document.getElementById('authStatus');
+  const chatStatus = document.getElementById('chatStatus');
+  const usernameInput = document.getElementById('usernameInput');
+  const emailInput = document.getElementById('emailInput');
+  const passwordInput = document.getElementById('passwordInput');
+  const messageList = document.getElementById('messageList');
+  const messageForm = document.getElementById('messageForm');
+  const messageInput = document.getElementById('messageInput');
+  const registerButton = document.getElementById('registerButton');
+  const loginButton = document.getElementById('loginButton');
+  const switchModeButton = document.getElementById('switchModeButton');
+  let mode = 'register';
+  let currentProfile = null;
+  let stopMessages = null;
+  let databaseReady = false;
+
+  function status(node, message, isError = false) {
+    node.textContent = message;
+    node.style.color = isError ? '#ff7777' : 'var(--muted)';
+  }
+  function setMode(nextMode) {
+    mode = nextMode;
+    const registering = mode === 'register';
+    document.getElementById('authHeading').textContent = registering ? 'Create your account' : 'Welcome back';
+    document.getElementById('authIntro').textContent = registering ? 'Choose your permanent username. Once registered, it cannot be changed.' : 'Log in with your email and password.';
+    usernameInput.required = registering;
+    usernameInput.disabled = !registering;
+    registerButton.hidden = !registering;
+    loginButton.hidden = registering;
+    switchModeButton.textContent = registering ? 'LOG IN INSTEAD' : 'CREATE AN ACCOUNT INSTEAD';
+    passwordInput.autocomplete = registering ? 'new-password' : 'current-password';
+    status(authStatus, '');
+  }
+  switchModeButton.addEventListener('click', () => setMode(mode === 'register' ? 'login' : 'register'));
+
+  try {
+    if (firebaseConfig.apiKey.startsWith('PASTE_') || firebaseConfig.projectId.startsWith('PASTE_')) {
+      status(authStatus, 'Firebase is not connected yet. Add your Firebase web-app config in this file first.', true);
+      registerButton.disabled = true;
+      loginButton.disabled = true;
+      switchModeButton.disabled = true;
+    } else {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      databaseReady = true;
+
+      authForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!databaseReady) return;
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        const rawName = usernameInput.value.trim();
+        const usernameKey = rawName.toLowerCase();
+        if (mode === 'register' && !/^[A-Za-z0-9_]{3,20}$/.test(rawName)) {
+          status(authStatus, 'Username must be 3–20 characters and use only letters, numbers or underscores.', true);
+          return;
+        }
+        registerButton.disabled = true;
+        loginButton.disabled = true;
+        switchModeButton.disabled = true;
+        try {
+          if (mode === 'register') {
+            const credential = await createUserWithEmailAndPassword(auth, email, password);
+            try {
+              await runTransaction(db, async (transaction) => {
+                const usernameRef = doc(db, 'usernames', usernameKey);
+                const profileRef = doc(db, 'users', credential.user.uid);
+                const usernameSnap = await transaction.get(usernameRef);
+                const profileSnap = await transaction.get(profileRef);
+                if (usernameSnap.exists()) throw new Error('That username is already taken. Choose another one.');
+                if (profileSnap.exists()) throw new Error('This account already has a profile.');
+                transaction.set(usernameRef, { uid: credential.user.uid, displayName: rawName, createdAt: serverTimestamp() });
+                transaction.set(profileRef, { uid: credential.user.uid, username: rawName, usernameKey, createdAt: serverTimestamp() });
+              });
+              status(authStatus, 'Account created! Your username is now permanently reserved.');
+            } catch (reservationError) {
+              await deleteUser(credential.user).catch(() => {});
+              throw reservationError;
+            }
+          } else {
+            await signInWithEmailAndPassword(auth, email, password);
+          }
+        } catch (error) {
+          const messages = {
+            'auth/email-already-in-use': 'That email already has an account. Log in instead.',
+            'auth/invalid-email': 'Enter a valid email address.',
+            'auth/weak-password': 'Use a password with at least 8 characters.',
+            'auth/invalid-credential': 'Email or password is incorrect.',
+            'permission-denied': 'Firebase blocked this action. Check that you published the Firestore security rules.'
+          };
+          status(authStatus, error.message?.includes('username') ? error.message : (messages[error.code] || error.message || 'Something went wrong.'), true);
+        } finally {
+          registerButton.disabled = false;
+          loginButton.disabled = false;
+          switchModeButton.disabled = false;
+        }
+      });
+
+      onAuthStateChanged(auth, async (user) => {
+        if (stopMessages) { stopMessages(); stopMessages = null; }
+        currentProfile = null;
+        if (!user) {
+          authPanel.hidden = false;
+          chatPanel.hidden = true;
+          setMode('register');
+          return;
+        }
+        try {
+          const profileSnap = await import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js').then(m => m.getDoc(doc(db, 'users', user.uid)));
+          if (!profileSnap.exists()) {
+            status(authStatus, 'This account has no reserved username. Contact the site administrator.', true);
+            await signOut(auth);
+            return;
+          }
+          currentProfile = profileSnap.data();
+          authPanel.hidden = true;
+          chatPanel.hidden = false;
+          document.getElementById('signedInAs').textContent = `Logged in as ${currentProfile.username}`;
+          const messagesQuery = query(collection(db, 'messages'), orderBy('createdAt', 'desc'), limit(100));
+          stopMessages = onSnapshot(messagesQuery, (snapshot) => {
+            messageList.replaceChildren();
+            if (snapshot.empty) {
+              const empty = document.createElement('p'); empty.textContent = 'No messages yet. Start the conversation!'; empty.style.color = 'var(--muted)'; messageList.append(empty);
+            }
+            [...snapshot.docs].reverse().forEach((messageDoc) => {
+              const data = messageDoc.data();
+              const item = document.createElement('article'); item.className = 'chat-message';
+              const heading = document.createElement('div');
+              const name = document.createElement('strong'); name.textContent = data.username || 'Member';
+              const time = document.createElement('time');
+              if (data.createdAt?.toDate) time.textContent = data.createdAt.toDate().toLocaleString();
+              heading.append(name, time);
+              const body = document.createElement('p'); body.textContent = data.text || '';
+              item.append(heading, body); messageList.append(item);
+            });
+            messageList.scrollTop = messageList.scrollHeight;
+          }, (error) => status(chatStatus, error.message, true));
+        } catch (error) {
+          status(authStatus, 'Could not load your account profile: ' + error.message, true);
+          await signOut(auth);
+        }
+      });
+
+      messageForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const text = messageInput.value.trim();
+        if (!currentProfile || !text || text.length > 500) return;
+        const sendButton = document.getElementById('sendButton');
+        sendButton.disabled = true;
+        try {
+          await addDoc(collection(db, 'messages'), {
+            uid: auth.currentUser.uid,
+            username: currentProfile.username,
+            text,
+            createdAt: serverTimestamp()
+          });
+          messageInput.value = '';
+          status(chatStatus, 'Message sent.');
+        } catch (error) {
+          status(chatStatus, 'Could not send message: ' + error.message, true);
+        } finally { sendButton.disabled = false; }
+      });
+      document.getElementById('logoutButton').addEventListener('click', () => signOut(auth));
+    }
+  } catch (error) {
+    status(authStatus, 'Firebase could not start: ' + error.message, true);
+  }
 </script>
 
 </body>
