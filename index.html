@@ -137,7 +137,10 @@
     @media (max-width: 650px) {
       .continent-grid { grid-template-columns: 1fr; }
       .sidebar { position: sticky; top: 0; inset-inline: 0; width: 100%; height: auto; padding: 13px 16px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
-      .brand { margin: 0 0 12px; font-size: 16px; }
+      .brand { margin: 0 0 12px; font-size: 16px; padding-right: 0; }
+      .language-trigger { display: inline-flex; }
+      .language-panel { top: calc(100% + 7px); }
+
       .brand-mark { width: 27px; height: 27px; }
       .nav-caption, .side-note { display: none; }
       .nav { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
@@ -160,6 +163,37 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   
+
+    .brand { position: relative; }
+    .language-trigger {
+      display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center;
+      width: 38px; height: 38px; margin-left: auto; border: 1px solid var(--line);
+      border-radius: 10px; color: var(--text); background: var(--panel-2);
+      font-size: 19px; cursor: pointer;
+    }
+    .language-panel {
+      position: absolute; top: calc(100% + 10px); right: 0; z-index: 100;
+      display: none; width: min(340px, calc(100vw - 32px)); max-height: min(70vh, 560px);
+      overflow: auto; padding: 13px; border: 1px solid var(--line);
+      border-radius: 14px; background: var(--panel); box-shadow: var(--shadow);
+    }
+    .language-panel.open { display: block; }
+    .language-panel .language-picker {
+      display: flex; align-items: flex-start; gap: 10px; width: 100%;
+      padding: 0; border: 0; background: transparent;
+    }
+    .language-panel .language-picker-wrap { min-width: 0; }
+    .language-panel .continent-dropdowns { display: grid; grid-template-columns: 1fr 1fr; }
+    .language-panel .continent-dropdown-toggle { width: 100%; justify-content: space-between; gap: 6px; }
+    .video-frame .teaser-badge {
+      position: absolute; top: 12px; left: 12px; z-index: 2; padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.22); border-radius: 7px;
+      color: #fff; background: rgba(15,18,24,.82); backdrop-filter: blur(8px);
+      font-size: 9px; font-weight: 800; letter-spacing: 1px;
+    }
+    .page#izanarchy .primary-link { background: #258b78; }
+    .page#izanarchy .primary-link:hover { filter: brightness(1.1); }
+
     .language-picker-wrap { position: relative; z-index: 20; display: flex; flex-direction: column; gap: 9px; }
     .language-picker-title { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     .continent-dropdowns { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -178,20 +212,10 @@
 <body data-theme="zico">
   <div class="shell">
     <aside class="sidebar" aria-label="Creator navigation">
-      <div class="brand"><span class="brand-mark">C</span><span>CREATOR<span>.</span></span></div>
-      <p class="nav-caption"><span data-i18n="collective">THE COLLECTIVE</span></p>
-      <nav class="nav">
-        <button type="button" data-page="zico" aria-current="page"><span class="nav-index">01</span> ZICO404</button>
-        <button type="button" data-page="izanarchy"><span class="nav-index">02</span> IZANARCHY</button>
-        <button type="button" data-page="pawaaz"><span class="nav-index">03</span> PAWAAZ</button>
-      </nav>
-      <div class="side-note"><strong><span data-i18n="independent">Independent creators.</span></strong><span data-i18n="tagline">Minecraft worlds, challenges and stories.</span><br><span data-i18n="community">Built for the community.</span></div>
-    </aside>
-
-    <main>
-      <div class="topbar">
-        <div class="breadcrumb"><span data-i18n="breadcrumb">Creator hub</span> <span aria-hidden="true">/</span> <span id="crumb">ZICO404</span></div>
-        <div class="topbar-actions">
+      <div class="brand">
+        <span class="brand-mark">C</span><span>CREATOR<span>.</span></span>
+        <button class="language-trigger" id="languageTrigger" type="button" aria-label="Choose language" aria-expanded="false">文</button>
+        <div class="language-panel" id="languagePanel">
           <label class="language-picker" for="languageSelect">
             <span aria-hidden="true">文</span>
             <div class="language-picker-wrap">
@@ -247,6 +271,22 @@
       </select>
     </div>
           </label>
+        </div>
+      </div>
+      <p class="nav-caption"><span data-i18n="collective">THE COLLECTIVE</span></p>
+      <nav class="nav">
+        <button type="button" data-page="zico" aria-current="page"><span class="nav-index">01</span> ZICO404</button>
+        <button type="button" data-page="izanarchy"><span class="nav-index">02</span> IZANARCHY</button>
+        <button type="button" data-page="pawaaz"><span class="nav-index">03</span> PAWAAZ</button>
+      </nav>
+      <div class="side-note"><strong><span data-i18n="independent">Independent creators.</span></strong><span data-i18n="tagline">Minecraft worlds, challenges and stories.</span><br><span data-i18n="community">Built for the community.</span></div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div class="breadcrumb"><span data-i18n="breadcrumb">Creator hub</span> <span aria-hidden="true">/</span> <span id="crumb">ZICO404</span></div>
+        <div class="topbar-actions">
+
           <div class="live-label"><span class="live-dot"></span> <span data-i18n="profileStatus" data-i18n="profileStatus">CREATOR PROFILES</span></div>
         </div>
       </div>
@@ -287,7 +327,7 @@
           <article class="video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/JVj8C97vKcQ" title="Join the DeconnectSMP" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-info"><div class="video-number">VIDEO 01</div><h3>Join the DeconnectSMP</h3><p><span data-i18n="minecraftSmp">Minecraft SMP</span></p></div></article>
         </div>
         <div class="subsection"><div class="section-head"><div><h2>Early</h2><p><span data-i18n="earlyIntro">A featured moment from IZANARCHY.</span></p></div><span class="section-kicker"><span data-i18n="archive">ARCHIVE</span></span></div>
-          <article class="video-card"><div class="video-frame"><img src="Early.png" alt="Early feature artwork" loading="lazy"></div><div class="video-info"><div class="video-number">IZANARCHY</div><h3>Early</h3></div></article>
+          <article class="video-card"><div class="video-frame"><img src="Early.png" alt="Early feature artwork — teaser preview" loading="lazy"><span class="teaser-badge">TEASER · COMING SOON</span></div><div class="video-info"><div class="video-number">IZANARCHY</div><h3>Early</h3></div></article>
         </div>
         <footer><span>© 2026 IZANARCHY</span><span>MADE FOR THE COMMUNITY</span></footer>
       </section>
@@ -450,6 +490,20 @@
     let savedLanguage = 'en';
     try { savedLanguage = localStorage.getItem('creatorHubLanguage') || 'en'; } catch (error) {}
     setLanguage(savedLanguage);
+
+
+    const languageTrigger = document.getElementById('languageTrigger');
+    const languagePanel = document.getElementById('languagePanel');
+    languageTrigger.addEventListener('click', () => {
+      const isOpen = languagePanel.classList.toggle('open');
+      languageTrigger.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.brand')) {
+        languagePanel.classList.remove('open');
+        languageTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
 
     const navButtons = [...document.querySelectorAll('.nav button')];
     const pages = [...document.querySelectorAll('.page')];
