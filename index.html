@@ -323,9 +323,49 @@
     .chat-message.creator-izanarchy strong { color: #36e0b0; }
     .chat-message.creator-pawaaz { --chat-creator: #ffad52; border-color: rgba(255,173,82,.36); border-left-color: #ffad52; background: linear-gradient(100deg, rgba(255,173,82,.11), var(--panel) 48%); }
     .chat-message.creator-pawaaz strong { color: #ffad52; }
+
+    /* Community and Tierlist are standalone hub tools, visually separate from creator YouTube pages. */
+    #community { --hub-accent: #38c6b5; --hub-glow: rgba(56,198,181,.13); }
+    #community .hero, #tierlist .hero {
+      border-radius: 16px;
+      background: radial-gradient(ellipse at 92% 8%, var(--hub-glow, rgba(168,85,247,.16)), transparent 42%), #101820;
+      border: 1px solid rgba(56,198,181,.24);
+      box-shadow: 0 18px 55px rgba(0,0,0,.22);
+    }
+    #community .eyebrow { color: #38c6b5; }
+    #community .feature-panel {
+      background: #0e171c;
+      border: 1px solid rgba(56,198,181,.22);
+      border-radius: 14px;
+      padding: clamp(18px,3vw,28px);
+    }
+    #community #messageList { background: #091216 !important; border-color: rgba(56,198,181,.2) !important; border-radius: 12px !important; }
+    #community #messageInput { border-radius: 9px !important; }
+    #community #sendButton { background: #168f83; color: #fff; border-radius: 9px; }
+    #tierlist { --hub-glow: rgba(168,85,247,.2); }
+    #tierlist .hero { border-color: rgba(168,85,247,.3); }
+    #tierlist .eyebrow, #tierlist .video-number { color: #c084fc; }
+    #tierlist .feature-panel {
+      background: linear-gradient(145deg, #171322, #101018 72%);
+      border: 1px solid rgba(168,85,247,.28);
+      border-radius: 16px;
+      padding: clamp(20px,3vw,32px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.24);
+    }
+    #tierlist #tierlistRows > div { border-radius: 11px !important; }
+    #community footer { border-color: rgba(56,198,181,.2); }
+    #tierlist footer { border-color: rgba(168,85,247,.25); }
     @media (max-width:650px) { .nav { grid-template-columns: repeat(5,minmax(0,1fr)); } .nav button { font-size:9px; } #messageForm { flex-direction:column; } #messageForm button { justify-content:center; } }
 
-</style>
+
+    #applications { --hub-accent: #65a7ff; --hub-glow: rgba(101,167,255,.16); }
+    #applications .hero { border-color: rgba(101,167,255,.28); background: radial-gradient(circle at 85% 15%, rgba(101,167,255,.17), transparent 38%), var(--panel); }
+    #applications .eyebrow, #applications .video-number { color: #80b7ff; }
+    #applications .application-panel, #applications .application-inbox { border-color: rgba(101,167,255,.24); box-shadow: 0 16px 50px rgba(0,0,0,.16); }
+    #applications .application-panel h3, #applications .application-inbox h3 { letter-spacing: -.5px; }
+    #applications .application-rank { padding:11px; border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--text); }
+
+  </style>
 </head>
 <body data-theme="zico">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -399,6 +439,7 @@
         <button type="button" data-page="pawaaz"><span class="nav-index">03</span> PAWAAZ</button>
         <button type="button" data-page="community"><span class="nav-index">04</span> COMMUNITY</button>
         <button type="button" data-page="tierlist"><span class="nav-index">05</span> TIERLIST</button>
+        <button type="button" data-page="applications"><span class="nav-index">06</span> APPLICATIONS</button>
       </nav>
       <div class="side-note"><strong><span data-i18n="independent">Independent creators.</span></strong><span data-i18n="tagline">Minecraft worlds, challenges and stories.</span><br><span data-i18n="community">Built for the community.</span></div>
     </aside>
@@ -524,6 +565,41 @@
           <p id="tierlistStatus" role="status" aria-live="polite" style="margin-top:8px"></p>
         </section>
         <footer><span>CREATOR HUB RANKINGS</span><span>UPDATED BY THE CREATORS</span></footer>
+      </section>
+      <section class="page" id="applications" aria-labelledby="applicationsTitle">
+        <div class="hero applications-hero" style="grid-template-columns:1fr;min-height:0">
+          <div class="hero-copy">
+            <div class="eyebrow">CREATOR HUB · PLAYER RECRUITMENT</div>
+            <h1 id="applicationsTitle">JOIN THE TEAM</h1>
+            <p>Apply to join. Share your Minecraft and Discord names, preferred server, game mode and your current PvP tiers.</p>
+          </div>
+        </div>
+        <section class="feature-panel application-panel">
+          <div class="video-number">01 / PLAYER APPLICATION</div>
+          <h3>Make your move.</h3>
+          <p>Fill in the details below. You need to be logged in to apply.</p>
+          <form id="applicationForm" style="display:grid;gap:14px;max-width:560px;margin-top:20px">
+            <label style="display:grid;gap:6px;font-size:12px;color:var(--muted)">Minecraft username<input id="applicationMc" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_]+" placeholder="Your Minecraft name" style="padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);color:var(--text)"></label>
+            <label style="display:grid;gap:6px;font-size:12px;color:var(--muted)">Discord username<input id="applicationDiscord" required maxlength="40" placeholder="name or name#0000" style="padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);color:var(--text)"></label>
+            <label style="display:grid;gap:6px;font-size:12px;color:var(--muted)">Game mode<select id="applicationMode" required style="padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);color:var(--text)"><option value="">Choose your game mode</option><option>SMP</option><option>SWORD</option><option>UHC</option><option>DIAMONDSMP</option></select></label>
+            <label style="display:grid;gap:6px;font-size:12px;color:var(--muted)">Favourite Minecraft server<input id="applicationServer" required maxlength="60" placeholder="Server name or IP" style="padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);color:var(--text)"></label>
+            <div style="padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);display:grid;gap:12px"><strong style="color:var(--text)">YOUR CURRENT TIERS</strong><small>Choose your rank for each mode. Be honest — the creator team may verify ranks.</small>
+              <label style="display:grid;gap:6px;font-size:12px;color:var(--muted)">Sword PvP<select id="applicationSwordRank" class="application-rank" required><option value="Unranked">Unranked</option><option>LT5</option><option>HT5</option><option>LT4</option><option>HT4</option><option>LT3</option><option>HT3</option><option>LT2</option><option>HT2</option><option>LT1</option><option>HT1</option></select></label>
+              <label style="display:grid;gap:6px;font-size:12px;color:var(--muted)">UHC<select id="applicationUhcRank" class="application-rank" required><option value="Unranked">Unranked</option><option>LT5</option><option>HT5</option><option>LT4</option><option>HT4</option><option>LT3</option><option>HT3</option><option>LT2</option><option>HT2</option><option>LT1</option><option>HT1</option></select></label>
+              <label style="display:grid;gap:6px;font-size:12px;color:var(--muted)">SMP PvP<select id="applicationSmpRank" class="application-rank" required><option value="Unranked">Unranked</option><option>LT5</option><option>HT5</option><option>LT4</option><option>HT4</option><option>LT3</option><option>HT3</option><option>LT2</option><option>HT2</option><option>LT1</option><option>HT1</option></select></label>
+              <label style="display:grid;gap:6px;font-size:12px;color:var(--muted)">DiamondSMP PvP<select id="applicationDiamondRank" class="application-rank" required><option value="Unranked">Unranked</option><option>LT5</option><option>HT5</option><option>LT4</option><option>HT4</option><option>LT3</option><option>HT3</option><option>LT2</option><option>HT2</option><option>LT1</option><option>HT1</option></select></label>
+            </div>
+            <button class="primary-link" id="applicationSubmit" type="submit" style="border:0;cursor:pointer;justify-self:start">SUBMIT APPLICATION ↗</button>
+          </form>
+          <p id="applicationStatus" role="status" aria-live="polite" style="margin-top:12px"></p>
+        </section>
+        <section class="feature-panel application-inbox" id="applicationInbox" hidden style="margin-top:18px">
+          <div class="video-number">02 / PRIVATE CREATOR INBOX</div><h3>Player applications</h3>
+          <p>Only IZANARCHY, ZICO404 and PAWAAZ can see this inbox.</p>
+          <div id="applicationList" style="display:grid;gap:12px;margin-top:18px"></div>
+          <p id="applicationInboxStatus" role="status" aria-live="polite"></p>
+        </section>
+        <footer><span>CREATOR HUB RECRUITMENT</span><span>YOUR NEXT ADVENTURE STARTS HERE</span></footer>
       </section>
     </main>
   </div>
@@ -805,6 +881,7 @@
   let stopMessages = null;
   let databaseReady = false;
   let stopTierlist = null;
+  let stopApplications = null;
   let tierlistEditorUids = [];
   const tierDefaults = { zico404: { label: 'ZICO404', sword: 'LT3', uhc: 'LT3' }, izanarchy: { label: 'IZANARCHY', sword: 'HT5', uhc: 'Unknown' }, pawaaz: { label: 'PAWAAZ', sword: 'Unknown', uhc: 'Unknown' } };
   const tierOptions = ['Unknown','HT1','LT1','HT2','LT2','HT3','LT3','HT4','LT4','HT5','LT5'];
@@ -908,6 +985,7 @@
 
       onAuthStateChanged(auth, async (user) => {
         if (stopMessages) { stopMessages(); stopMessages = null; }
+        if (stopApplications) { stopApplications(); stopApplications = null; }
         currentProfile = null;
         if (!user) {
           authPanel.hidden = false;
@@ -923,6 +1001,45 @@
             return;
           }
           currentProfile = profileSnap.data();
+          const isApplicationReviewer = ['izanarchy', 'zico404', 'pawaaz'].includes(String(currentProfile.username || '').toLowerCase());
+          const applicationForm = document.getElementById('applicationForm');
+          const applicationInbox = document.getElementById('applicationInbox');
+          applicationInbox.hidden = !isApplicationReviewer;
+          applicationForm.onsubmit = async (event) => {
+            event.preventDefault();
+            const mc = document.getElementById('applicationMc').value.trim();
+            const discord = document.getElementById('applicationDiscord').value.trim();
+            const gameMode = document.getElementById('applicationMode').value;
+            const favouriteServer = document.getElementById('applicationServer').value.trim();
+            const ranks = { sword: document.getElementById('applicationSwordRank').value, uhc: document.getElementById('applicationUhcRank').value, smp: document.getElementById('applicationSmpRank').value, diamondSmp: document.getElementById('applicationDiamondRank').value };
+            const submit = document.getElementById('applicationSubmit');
+            if (!/^[A-Za-z0-9_]{3,16}$/.test(mc) || !discord || !gameMode || !favouriteServer) { status(document.getElementById('applicationStatus'), 'Please complete every field correctly.', true); return; }
+            submit.disabled = true;
+            try {
+              await addDoc(collection(db, 'applications'), { uid: user.uid, creatorUsername: currentProfile.username, minecraftName: mc, discordName: discord, gameMode, favouriteServer, ranks, createdAt: serverTimestamp(), status: 'New' });
+              applicationForm.reset();
+              status(document.getElementById('applicationStatus'), 'Application submitted! The creator team will review it.');
+            } catch (error) { status(document.getElementById('applicationStatus'), 'Could not submit application: ' + error.message, true); }
+            finally { submit.disabled = false; }
+          };
+          if (isApplicationReviewer) {
+            const appQuery = query(collection(db, 'applications'), limit(100));
+            stopApplications = onSnapshot(appQuery, (snapshot) => {
+              const list = document.getElementById('applicationList'); list.replaceChildren();
+              if (snapshot.empty) { const empty = document.createElement('p'); empty.textContent = 'No applications yet.'; empty.style.color = 'var(--muted)'; list.append(empty); return; }
+              const applications = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+              const rankValue = (rank) => { if (!rank || rank === 'Unranked') return { high: 0, level: 99 }; const match = /^(H|L)T([1-5])$/.exec(rank); return match ? { high: match[1] === 'H' ? 1 : 0, level: Number(match[2]) } : { high: 0, level: 99 }; };
+              applications.sort((a, b) => { const ar = Object.values(a.ranks || {}); const br = Object.values(b.ranks || {}); const ah = ar.filter(r => r.startsWith('HT')).length; const bh = br.filter(r => r.startsWith('HT')).length; if (ah !== bh) return bh - ah; const as = ar.map(rankValue).sort((x,y) => y.high-x.high || x.level-y.level); const bs = br.map(rankValue).sort((x,y) => y.high-x.high || x.level-y.level); for (let i=0;i<Math.max(as.length,bs.length);i++){ const x=as[i]||{high:0,level:99}, y=bs[i]||{high:0,level:99}; if(x.high!==y.high) return y.high-x.high; if(x.level!==y.level) return x.level-y.level; } return 0; });
+              applications.forEach((data) => { const card = document.createElement('article');
+                card.style.cssText = 'padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);display:grid;gap:7px';
+                const title = document.createElement('strong'); title.textContent = data.minecraftName || 'Unknown player';
+                const detail = document.createElement('p'); detail.textContent = `Discord: ${data.discordName || '—'} · Mode: ${data.gameMode || '—'} · Favourite server: ${data.favouriteServer || '—'}`;
+                const rankLine = document.createElement('p'); rankLine.textContent = `Ranks — Sword: ${data.ranks?.sword || '—'} · UHC: ${data.ranks?.uhc || '—'} · SMP: ${data.ranks?.smp || '—'} · DiamondSMP: ${data.ranks?.diamondSmp || '—'}`; rankLine.style.cssText = 'font-size:12px;color:var(--muted)';
+                const meta = document.createElement('small'); meta.textContent = `Creator Hub account: ${data.creatorUsername || '—'} · ${data.status || 'New'}`; meta.style.color = 'var(--muted)';
+                card.append(title, detail, rankLine, meta); list.append(card);
+              });
+            }, (error) => status(document.getElementById('applicationInboxStatus'), 'Could not load applications: ' + error.message, true));
+          }
           authPanel.hidden = true;
           chatPanel.hidden = false;
           document.getElementById('signedInAs').textContent = `Logged in as ${currentProfile.username}`;
