@@ -364,6 +364,25 @@
     #applications .application-panel, #applications .application-inbox { border-color: rgba(101,167,255,.24); box-shadow: 0 16px 50px rgba(0,0,0,.16); }
     #applications .application-panel h3, #applications .application-inbox h3 { letter-spacing: -.5px; }
     #applications .application-rank { padding:11px; border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--text); }
+    #applications .application-panel, #applications .application-inbox { min-width:0; overflow:hidden; }
+    #applications #applicationForm input, #applications #applicationForm select { width:100%; min-width:0; box-sizing:border-box; font:inherit; font-size:16px; }
+    #applications #applicationForm button, #applications #applicationInbox button, #applications #myApplicationsPanel button { min-height:44px; touch-action:manipulation; }
+    #applications #applicationList article { min-width:0; overflow-wrap:anywhere; }
+    #applications #applicationList article > div { align-items:stretch; }
+    #applications #applicationList article button { flex:1 1 140px; }
+    #applications #creatorApplicationThread, #applications #myApplicationList > article { min-width:0; overflow-wrap:anywhere; }
+    @media (max-width:650px) {
+      #applications .hero { padding:22px 16px; }
+      #applications .application-panel, #applications .application-inbox { padding:16px !important; border-radius:12px; }
+      #applications #applicationForm { max-width:none; }
+      #applications #applicationForm > div { grid-template-columns:1fr !important; }
+      #applications #applicationForm button { width:100%; justify-content:center; }
+      #applications #applicationList article > div { display:grid !important; grid-template-columns:1fr; }
+      #applications #applicationList article button { width:100%; }
+      #applications #creatorApplicationThread form { display:grid; grid-template-columns:1fr; }
+      #applications #creatorApplicationThread form input, #applications #creatorApplicationThread form button { width:100%; box-sizing:border-box; min-height:44px; }
+      #applications #creatorApplicationThread > div { max-height:45vh !important; }
+    }
 
   </style>
 </head>
@@ -859,7 +878,7 @@
   // 2) Enable Authentication > Email/Password and create a Firestore database.
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
   import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, deleteUser } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
-  import { getFirestore, doc, getDoc, runTransaction, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, setDoc, updateDoc, arrayUnion, arrayRemove, where } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+  import { getFirestore, doc, getDoc, runTransaction, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, setDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove, where } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
 
   const firebaseConfig = {
     apiKey: 'AIzaSyDz4DLbXU0Zvw1j4l9MjxZ17oEL5jHP2I0',
@@ -1071,7 +1090,9 @@
                 talk.addEventListener('click', () => { const thread = document.getElementById('creatorApplicationThread'); renderApplicationThread(thread, data.id, data.uid, true); thread.scrollIntoView({behavior:'smooth',block:'nearest'}); });
                 const close = document.createElement('button'); close.type='button'; close.className='primary-link'; close.textContent=data.status === 'Closed' ? 'CLOSED' : 'CLOSE APPLICATION'; close.disabled=data.status === 'Closed'; close.style.cssText='border:1px solid var(--line);background:var(--panel)';
                 close.addEventListener('click', async () => { close.disabled=true; try { await updateDoc(doc(db,'applications',data.id), {status:'Closed', closedAt:serverTimestamp(), closedBy:currentProfile.username}); } catch(error) { status(document.getElementById('applicationInboxStatus'),'Could not close application: '+error.message,true); close.disabled=false; } });
-                actions.append(talk,close); card.append(title,detail,rankLine,meta,actions); list.append(card);
+                const remove = document.createElement('button'); remove.type='button'; remove.className='primary-link'; remove.textContent='DELETE'; remove.style.cssText='border:1px solid rgba(255,90,90,.45);background:rgba(255,70,70,.10);color:#ff8585';
+                remove.addEventListener('click', async () => { if (!window.confirm(`Permanently delete the application from ${data.minecraftName || 'this player'}? This cannot be undone.`)) return; remove.disabled=true; try { await deleteDoc(doc(db,'applications',data.id)); const thread=document.getElementById('creatorApplicationThread'); thread.hidden=true; thread.replaceChildren(); } catch(error) { status(document.getElementById('applicationInboxStatus'),'Could not delete application: '+error.message,true); remove.disabled=false; } });
+                actions.append(talk,close,remove); card.append(title,detail,rankLine,meta,actions); list.append(card);
               });
             }, (error) => status(document.getElementById('applicationInboxStatus'), 'Could not load applications: ' + error.message, true));
           } else {
