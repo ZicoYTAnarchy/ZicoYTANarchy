@@ -1248,6 +1248,33 @@
               row.append(medal, head, identity, tier); section.append(row);
             });
             if (canEditTierlist) {
+              const addBox = document.createElement('div');
+              addBox.style.cssText = 'display:grid;gap:9px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-top:8px';
+              const addTitle = document.createElement('strong'); addTitle.textContent = 'ADD PLAYER TO TIERLIST';
+              const addHelp = document.createElement('small'); addHelp.textContent = 'Add a Minecraft player once. They will appear in every game mode and can have a different rank in each one.'; addHelp.style.color = 'var(--muted)';
+              const addFields = document.createElement('div'); addFields.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px';
+              const mcInput = document.createElement('input'); mcInput.placeholder = 'Minecraft username'; mcInput.maxLength = 16; mcInput.autocomplete = 'off'; mcInput.setAttribute('aria-label','Minecraft username');
+              const regionInput = document.createElement('input'); regionInput.placeholder = 'Region (EU, NA, AS...)'; regionInput.maxLength = 12; regionInput.autocomplete = 'off'; regionInput.setAttribute('aria-label','Player region');
+              [mcInput,regionInput].forEach(input => input.style.cssText = 'width:100%;min-width:0;box-sizing:border-box;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);color:var(--text);font:inherit;font-size:14px');
+              const addButton = document.createElement('button'); addButton.type = 'button'; addButton.className = 'primary-link'; addButton.textContent = 'ADD PLAYER'; addButton.style.cssText = 'border:0;cursor:pointer;min-height:44px;justify-self:start';
+              addButton.addEventListener('click', async () => {
+                const minecraftName = mcInput.value.trim();
+                const region = regionInput.value.trim().toUpperCase() || '—';
+                if (!/^[A-Za-z0-9_]{3,16}$/.test(minecraftName)) { status(document.getElementById('tierlistStatus'), 'Enter a valid Minecraft username (3–16 letters, numbers or underscores).', true); return; }
+                const playerKey = `player_${minecraftName.toLowerCase()}`;
+                const duplicate = Object.values(entries || {}).some(player => String(player.minecraftName || player.label || '').toLowerCase() === minecraftName.toLowerCase());
+                if (duplicate) { status(document.getElementById('tierlistStatus'), 'That Minecraft player is already on the tierlist.', true); return; }
+                addButton.disabled = true;
+                try {
+                  const updatedEntries = { ...(entries || tierDefaults) };
+                  updatedEntries[playerKey] = { label: minecraftName, minecraftName, region, sword:'Unknown', vanilla:'Unknown', uhc:'Unknown', pot:'Unknown', netherPot:'Unknown', mace:'Unknown', smp:'Unknown', diamondSmp:'Unknown', axe:'Unknown', bow:'Unknown', spear:'Unknown' };
+                  await setDoc(doc(db, 'tierlists', 'creators'), { entries: updatedEntries, editorUids: tierlistEditorUids, updatedBy: currentProfile.username, updatedAt: serverTimestamp() }, { merge: true });
+                  mcInput.value = ''; regionInput.value = '';
+                  status(document.getElementById('tierlistStatus'), `${minecraftName} added to every game mode. Set their rank using the game tabs.`);
+                } catch (error) { status(document.getElementById('tierlistStatus'), 'Could not add player: ' + error.message, true); }
+                finally { addButton.disabled = false; }
+              });
+              addFields.append(mcInput,regionInput); addBox.append(addTitle,addHelp,addFields,addButton); section.append(addBox);
               const editTitle = document.createElement('div'); editTitle.textContent = 'EDIT RANKS'; editTitle.style.cssText = 'margin-top:8px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1.4px'; section.append(editTitle);
               const editorGrid = document.createElement('div'); editorGrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px';
               Object.entries(entries || tierDefaults).forEach(([key, data]) => {
