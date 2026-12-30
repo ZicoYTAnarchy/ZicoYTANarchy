@@ -604,13 +604,13 @@
           <div class="hero-copy">
             <div class="eyebrow">COMMUNITY RANKINGS</div>
             <h1 id="tierlistPageTitle">CREATOR PVP TIERLIST</h1>
-            <p>See the rankings across all four game modes: Sword PvP, UHC, SMP PvP and DiamondSMP PvP. The top three earn medals; everyone else keeps the normal ranking style.</p>
+            <p>Choose a game mode to see its community leaderboard. The top three earn medals; everyone else keeps the normal ranking style.</p>
           </div>
         </div>
         <section class="feature-panel" id="tierlistPanel" aria-labelledby="tierlistHeading">
           <div class="video-number">LIVE RANKINGS</div>
-          <h3 id="tierlistHeading">All-Games Leaderboard</h3>
-          <p>Gold for #1, silver for #2 and bronze for #3. Rankings update for everyone when a creator saves changes.</p>
+          <h3 id="tierlistHeading">Community Rankings</h3>
+          <p>Gold for #1, silver for #2 and bronze for #3. Select a mode to view its leaderboard.</p>
           <div id="tierlistRows" style="display:grid;gap:12px;margin-top:18px"><p style="color:var(--muted)">Log in through Community to load the tierlist.</p></div>
           <p id="tierlistPermission" style="font-size:11px;color:var(--muted);margin-top:12px"></p>
           <p id="tierlistStatus" role="status" aria-live="polite" style="margin-top:8px"></p>
@@ -940,7 +940,7 @@
   let stopTierlist = null;
   let stopApplications = null;
   let tierlistEditorUids = [];
-  const tierDefaults = { zico404: { label: 'ZICO404', sword: 'LT3', uhc: 'LT3', smp: 'Unknown', diamondSmp: 'Unknown' }, izanarchy: { label: 'IZANARCHY', sword: 'HT5', uhc: 'Unknown', smp: 'Unknown', diamondSmp: 'Unknown' }, pawaaz: { label: 'SargePawZ', sword: 'Unknown', uhc: 'Unknown', smp: 'Unknown', diamondSmp: 'Unknown' } };
+  const tierDefaults = { zico404: { label: 'ZICO404', region: '—', sword: 'LT3', vanilla: 'Unknown', uhc: 'LT3', pot: 'Unknown', netherPot: 'Unknown', mace: 'Unknown', smp: 'Unknown', diamondSmp: 'Unknown', axe: 'Unknown', bow: 'Unknown', spear: 'Unknown' }, izanarchy: { label: 'IZANARCHY', region: '—', sword: 'HT5', vanilla: 'Unknown', uhc: 'Unknown', pot: 'Unknown', netherPot: 'Unknown', mace: 'Unknown', smp: 'Unknown', diamondSmp: 'Unknown', axe: 'Unknown', bow: 'Unknown', spear: 'Unknown' }, sargepawz: { label: 'SargePawZ', region: '—', sword: 'Unknown', vanilla: 'Unknown', uhc: 'Unknown', pot: 'Unknown', netherPot: 'Unknown', mace: 'Unknown', smp: 'Unknown', diamondSmp: 'Unknown', axe: 'Unknown', bow: 'Unknown', spear: 'Unknown' } };
   const tierOptions = ['Unknown','HT1','LT1','HT2','LT2','HT3','LT3','HT4','LT4','HT5','LT5'];
 
   function status(node, message, isError = false) {
@@ -1150,7 +1150,7 @@
               const creatorKey = String(data.username || '').trim().toLowerCase();
               const creatorClass = creatorKey === 'zico404' ? 'creator-zico'
                 : creatorKey === 'izanarchy' ? 'creator-izanarchy'
-                : creatorKey === 'pawaaz' ? 'creator-pawaaz' : '';
+                : creatorKey === 'sargepawz' ? 'creator-pawaaz' : '';
               item.dataset.uid = data.uid || '';
               const hasEditPermission = !creatorClass && tierlistEditorUids.includes(data.uid);
               item.className = `chat-message${creatorClass ? ' ' + creatorClass : hasEditPermission ? ' tierlist-editor' : ''}`;
@@ -1184,11 +1184,20 @@
             ? 'You can edit and publish the community rankings.'
             : 'View only — a creator must give your account editing permission.';
           const tierGames = [
-            { key: 'sword', label: 'Sword PvP' },
-            { key: 'uhc', label: 'UHC' },
-            { key: 'smp', label: 'SMP PvP' },
-            { key: 'diamondSmp', label: 'DiamondSMP PvP' }
+            { key: 'overall', label: 'Overall', icon: '🏆' },
+            { key: 'vanilla', label: 'Vanilla', icon: '💎' },
+            { key: 'uhc', label: 'UHC', icon: '❤️' },
+            { key: 'pot', label: 'Pot', icon: '🧪' },
+            { key: 'netherPot', label: 'NetherPot', icon: '🔥' },
+            { key: 'mace', label: 'Mace', icon: '🔨' },
+            { key: 'sword', label: 'Sword', icon: '⚔️' },
+            { key: 'axe', label: 'Axe', icon: '🪓' },
+            { key: 'bow', label: 'Bow', icon: '🏹' },
+            { key: 'spear', label: 'Spear', icon: '🔱' },
+            { key: 'smp', label: 'SMP PvP', icon: '🌍' },
+            { key: 'diamondSmp', label: 'DiamondSMP', icon: '💠' }
           ];
+          let activeTierGame = 'overall';
           const tierScore = (tier) => {
             if (!tier || tier === 'Unknown' || tier === 'Unranked') return 999;
             const match = /^(HT|LT)([1-5])$/.exec(tier);
@@ -1197,63 +1206,84 @@
           };
           const renderTierlist = (entries) => {
             tierlistRows.replaceChildren();
-            tierGames.forEach((game) => {
-              const section = document.createElement('section');
-              section.className = 'tier-game-section';
-              section.style.cssText = 'display:grid;gap:10px;padding:15px;border:1px solid rgba(168,85,247,.22);border-radius:13px;background:rgba(255,255,255,.025);min-width:0';
-              const heading = document.createElement('div');
-              heading.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap';
-              const title = document.createElement('h4'); title.textContent = game.label; title.style.cssText = 'margin:0;font:700 16px "Space Grotesk",sans-serif';
-              const subtitle = document.createElement('small'); subtitle.textContent = 'COMMUNITY RANKING'; subtitle.style.cssText = 'color:var(--muted);font-size:9px;letter-spacing:1.3px';
-              heading.append(title, subtitle); section.append(heading);
-              const ordered = Object.entries(tierDefaults).map(([key, fallback]) => ({ key, fallback, tier: entries?.[key]?.[game.key] || fallback[game.key] || 'Unknown' }))
-                .sort((a,b) => tierScore(a.tier) - tierScore(b.tier) || a.fallback.label.localeCompare(b.fallback.label));
-              ordered.forEach((entry, index) => {
-                const place = index + 1;
-                const row = document.createElement('div');
-                row.className = `tier-player-row${place <= 3 ? ` tier-place-${place}` : ''}`;
-                row.style.cssText = 'display:grid;grid-template-columns:42px 38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);min-width:0';
-                const medal = document.createElement('span'); medal.className = 'tier-medal'; medal.textContent = `#${place}`; medal.setAttribute('aria-label', place === 1 ? 'First place, gold' : place === 2 ? 'Second place, silver' : place === 3 ? 'Third place, bronze' : `Place ${place}`);
-                const head = document.createElement('img'); head.alt = `${entry.fallback.label} Minecraft head`; head.src = `https://mc-heads.net/avatar/${encodeURIComponent(entry.fallback.label)}/48`; head.width = 38; head.height = 38; head.loading = 'lazy'; head.style.cssText = 'width:38px;height:38px;image-rendering:pixelated;border-radius:7px;flex:none'; head.onerror = () => { head.style.visibility='hidden'; };
-                const identity = document.createElement('strong'); identity.textContent = entry.fallback.label; identity.style.cssText = 'font-size:13px;overflow-wrap:anywhere';
-                const tier = document.createElement('span'); tier.className = 'tier-value'; tier.textContent = entry.tier; tier.style.cssText = 'font-size:12px;font-weight:800;padding:7px 10px;border-radius:7px;background:var(--panel);border:1px solid var(--line);white-space:nowrap';
-                row.append(medal, head, identity, tier); section.append(row);
-              });
-              if (canEditTierlist) {
-                const editTitle = document.createElement('div'); editTitle.textContent = 'EDIT RANKS'; editTitle.style.cssText = 'margin-top:5px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1.4px'; section.append(editTitle);
-                const editorGrid = document.createElement('div'); editorGrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px';
-                Object.entries(tierDefaults).forEach(([key, fallback]) => {
-                  const label = document.createElement('label'); label.style.cssText = 'display:grid;gap:5px;min-width:0;font-size:11px;color:var(--muted)'; label.textContent = fallback.label;
-                  const select = document.createElement('select'); select.dataset.tierUser = key; select.dataset.tierCategory = game.key; select.disabled = !canEditTierlist;
-                  select.style.cssText = 'width:100%;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-size:13px';
-                  tierOptions.forEach(option => { const opt = document.createElement('option'); opt.value = option; opt.textContent = option; opt.selected = option === (entries?.[key]?.[game.key] || fallback[game.key] || 'Unknown'); select.append(opt); });
-                  label.append(select); editorGrid.append(label);
-                });
-                section.append(editorGrid);
-              }
-              tierlistRows.append(section);
+            const tabBar = document.createElement('div');
+            tabBar.className = 'tier-game-tabs';
+            tabBar.setAttribute('role', 'tablist');
+            tabBar.setAttribute('aria-label', 'Game modes');
+            tabBar.style.cssText = 'display:flex;gap:8px;overflow-x:auto;padding:3px 2px 12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch';
+            tierGames.forEach(game => {
+              const tab = document.createElement('button');
+              tab.type = 'button'; tab.className = 'tier-game-tab'; tab.setAttribute('role','tab');
+              tab.setAttribute('aria-selected', String(activeTierGame === game.key));
+              tab.textContent = `${game.icon} ${game.label}`;
+              tab.style.cssText = `flex:0 0 auto;min-height:44px;padding:10px 15px;border:1px solid ${activeTierGame===game.key?'var(--accent)':'var(--line)'};border-radius:9px;background:${activeTierGame===game.key?'var(--panel-2)':'var(--panel)'};color:var(--text);font:700 12px inherit;cursor:pointer;white-space:nowrap;`;
+              tab.addEventListener('click', () => { activeTierGame = game.key; renderTierlist(entries); });
+              tabBar.append(tab);
+            });
+            tierlistRows.append(tabBar);
+            const game = tierGames.find(g => g.key === activeTierGame) || tierGames[0];
+            const section = document.createElement('section');
+            section.className = 'tier-game-section';
+            section.style.cssText = 'display:grid;gap:9px;padding:14px;border:1px solid rgba(168,85,247,.22);border-radius:13px;background:rgba(255,255,255,.025);min-width:0';
+            const heading = document.createElement('div');
+            heading.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:2px 0 7px';
+            const title = document.createElement('h4'); title.textContent = `${game.icon} ${game.label}`; title.style.cssText = 'margin:0;font:700 17px "Space Grotesk",sans-serif';
+            const subtitle = document.createElement('small'); subtitle.textContent = 'COMMUNITY RANKING'; subtitle.style.cssText = 'color:var(--muted);font-size:9px;letter-spacing:1.3px';
+            heading.append(title, subtitle); section.append(heading);
+            const gameKey = game.key === 'overall' ? 'sword' : game.key;
+            const ordered = Object.entries(entries || tierDefaults).map(([key, data]) => ({ key, data, label: data.label || key, region: data.region || '—', tier: data[gameKey] || 'Unknown' }))
+              .sort((a,b) => tierScore(a.tier) - tierScore(b.tier) || a.label.localeCompare(b.label));
+            ordered.forEach((entry, index) => {
+              const place = index + 1;
+              const row = document.createElement('div');
+              row.className = `tier-player-row${place <= 3 ? ` tier-place-${place}` : ''}`;
+              row.style.cssText = 'display:grid;grid-template-columns:48px 40px minmax(0,1fr) auto;gap:11px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);min-width:0';
+              const medal = document.createElement('span'); medal.className = 'tier-medal'; medal.textContent = `${place}.`; medal.setAttribute('aria-label', `Place ${place}`);
+              const head = document.createElement('img'); head.alt = `${entry.label} Minecraft head`; head.src = `https://mc-heads.net/avatar/${encodeURIComponent(entry.label)}/48`; head.width = 40; head.height = 40; head.loading = 'lazy'; head.style.cssText = 'width:40px;height:40px;image-rendering:pixelated;border-radius:7px;flex:none'; head.onerror = () => { head.style.visibility='hidden'; };
+              const identity = document.createElement('div'); identity.style.cssText = 'display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap';
+              const name = document.createElement('strong'); name.textContent = entry.label; name.style.cssText = 'font-size:13px;overflow-wrap:anywhere';
+              const region = document.createElement('small'); region.textContent = entry.region; region.style.cssText = 'font-size:10px;color:var(--muted);padding:3px 6px;border-radius:5px;background:var(--panel)';
+              identity.append(name, region);
+              const tier = document.createElement('span'); tier.className = 'tier-value'; tier.textContent = entry.tier; tier.style.cssText = 'font-size:12px;font-weight:800;padding:7px 10px;border-radius:7px;background:var(--panel);border:1px solid var(--line);white-space:nowrap';
+              row.append(medal, head, identity, tier); section.append(row);
             });
             if (canEditTierlist) {
-              const save = document.createElement('button'); save.id = 'saveTierlistButton'; save.type = 'button'; save.className = 'primary-link'; save.textContent = 'SAVE ALL GAME RANKINGS'; save.style.cssText = 'border:0;cursor:pointer;justify-self:start;margin-top:4px;min-height:48px';
+              const editTitle = document.createElement('div'); editTitle.textContent = 'EDIT RANKS'; editTitle.style.cssText = 'margin-top:8px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1.4px'; section.append(editTitle);
+              const editorGrid = document.createElement('div'); editorGrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px';
+              Object.entries(entries || tierDefaults).forEach(([key, data]) => {
+                const label = document.createElement('label'); label.style.cssText = 'display:grid;gap:5px;min-width:0;font-size:11px;color:var(--muted)'; label.textContent = data.label || key;
+                const select = document.createElement('select'); select.dataset.tierUser = key; select.dataset.tierCategory = gameKey;
+                select.style.cssText = 'width:100%;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-size:13px';
+                tierOptions.forEach(option => { const opt = document.createElement('option'); opt.value = option; opt.textContent = option; opt.selected = option === (data[gameKey] || 'Unknown'); select.append(opt); });
+                label.append(select); editorGrid.append(label);
+              });
+              section.append(editorGrid);
+              const save = document.createElement('button'); save.id = 'saveTierlistButton'; save.type = 'button'; save.className = 'primary-link'; save.textContent = 'SAVE RANKINGS'; save.style.cssText = 'border:0;cursor:pointer;justify-self:start;margin-top:8px;min-height:46px';
               save.addEventListener('click', async () => {
                 save.disabled = true;
                 try {
                   const updatedEntries = {};
-                  Object.keys(tierDefaults).forEach(key => {
-                    updatedEntries[key] = { label: tierDefaults[key].label };
-                    tierGames.forEach(game => { updatedEntries[key][game.key] = tierlistRows.querySelector(`[data-tier-user="${key}"][data-tier-category="${game.key}"]`).value; });
+                  Object.entries(entries || tierDefaults).forEach(([key, data]) => {
+                    updatedEntries[key] = { ...data };
+                    tierGames.filter(g => g.key !== 'overall').forEach(g => {
+                      const control = tierlistRows.querySelector(`[data-tier-user="${key}"][data-tier-category="${g.key}"]`);
+                      if (control) updatedEntries[key][g.key] = control.value;
+                    });
+                    const current = tierlistRows.querySelector(`[data-tier-user="${key}"][data-tier-category="${gameKey}"]`);
+                    if (current) updatedEntries[key][gameKey] = current.value;
                   });
                   await setDoc(doc(db, 'tierlists', 'creators'), { entries: updatedEntries, editorUids: tierlistEditorUids, updatedBy: currentProfile.username, updatedAt: serverTimestamp() }, { merge: true });
-                  status(document.getElementById('tierlistStatus'), 'All four game rankings saved and synced for everyone.');
+                  status(document.getElementById('tierlistStatus'), 'Rankings saved and synced for everyone.');
                 } catch (error) { status(document.getElementById('tierlistStatus'), 'Could not save tierlist: ' + error.message, true); }
                 finally { save.disabled = false; }
               });
-              tierlistRows.append(save);
+              section.append(save);
             }
+            tierlistRows.append(section);
             if (isCreatorAccount && !document.getElementById('tierlistGrantBox')) {
               const box = document.createElement('div'); box.id = 'tierlistGrantBox';
               box.style.cssText = 'display:grid;gap:8px;padding:13px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);margin-top:8px';
-              const heading = document.createElement('strong'); heading.textContent = 'Manage tierlist editors';
+              const grantHeading = document.createElement('strong'); grantHeading.textContent = 'Manage tierlist editors';
               const help = document.createElement('small'); help.textContent = 'Enter a player’s exact Creator Hub username to give or remove editing access.'; help.style.color = 'var(--muted)';
               const input = document.createElement('input'); input.id = 'tierlistEditorUsername'; input.placeholder = 'Player username'; input.autocomplete = 'off'; input.style.cssText = 'min-height:44px;padding:10px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--text)';
               const actions = document.createElement('div'); actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
@@ -1277,7 +1307,7 @@
               };
               grant.addEventListener('click', () => changePermission(true));
               revoke.addEventListener('click', () => changePermission(false));
-              actions.append(grant, revoke); box.append(heading, help, input, actions, list); tierlistRows.append(box);
+              actions.append(grant, revoke); box.append(grantHeading, help, input, actions, list); tierlistRows.append(box);
             }
             const editorList = document.getElementById('tierlistEditorList');
             if (editorList) editorList.textContent = `Editors with access: ${tierlistEditorUids.length} additional account(s).`;
@@ -1286,7 +1316,7 @@
             const tierData = tierSnap.exists() ? tierSnap.data() : {};
             tierlistEditorUids = Array.isArray(tierData.editorUids) ? tierData.editorUids : [];
             messageList.querySelectorAll('.chat-message').forEach(item => {
-              const creatorMessage = item.classList.contains('creator-zico') || item.classList.contains('creator-izanarchy') || item.classList.contains('creator-pawaaz');
+              const creatorMessage = item.classList.contains('creator-zico') || item.classList.contains('creator-izanarchy') || item.classList.contains('creator-sargepawz');
               item.classList.toggle('tierlist-editor', !creatorMessage && tierlistEditorUids.includes(item.dataset.uid));
             });
             canEditTierlist = isCreatorAccount || tierlistEditorUids.includes(user.uid);
