@@ -593,10 +593,16 @@
           </form>
           <p id="applicationStatus" role="status" aria-live="polite" style="margin-top:12px"></p>
         </section>
+        <section class="feature-panel application-inbox" id="myApplicationsPanel" hidden style="margin-top:18px">
+          <div class="video-number">02 / YOUR APPLICATIONS</div><h3>Application messages</h3>
+          <p>Check replies from the creator team and continue the conversation here.</p>
+          <div id="myApplicationList" style="display:grid;gap:12px;margin-top:18px"></div>
+        </section>
         <section class="feature-panel application-inbox" id="applicationInbox" hidden style="margin-top:18px">
-          <div class="video-number">02 / PRIVATE CREATOR INBOX</div><h3>Player applications</h3>
+          <div class="video-number">03 / PRIVATE CREATOR INBOX</div><h3>Player applications</h3>
           <p>Only IZANARCHY, ZICO404 and PAWAAZ can see this inbox.</p>
           <div id="applicationList" style="display:grid;gap:12px;margin-top:18px"></div>
+          <div id="creatorApplicationThread" hidden style="margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)"></div>
           <p id="applicationInboxStatus" role="status" aria-live="polite"></p>
         </section>
         <footer><span>CREATOR HUB RECRUITMENT</span><span>YOUR NEXT ADVENTURE STARTS HERE</span></footer>
@@ -853,7 +859,7 @@
   // 2) Enable Authentication > Email/Password and create a Firestore database.
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
   import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, deleteUser } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
-  import { getFirestore, doc, getDoc, runTransaction, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, setDoc, updateDoc, arrayUnion, arrayRemove } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+  import { getFirestore, doc, getDoc, runTransaction, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, setDoc, updateDoc, arrayUnion, arrayRemove, where } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
 
   const firebaseConfig = {
     apiKey: 'AIzaSyDz4DLbXU0Zvw1j4l9MjxZ17oEL5jHP2I0',
@@ -1022,6 +1028,30 @@
             } catch (error) { status(document.getElementById('applicationStatus'), 'Could not submit application: ' + error.message, true); }
             finally { submit.disabled = false; }
           };
+          const renderApplicationThread = (container, applicationId, applicationOwnerUid, reviewerMode) => {
+            container.replaceChildren(); container.hidden = false;
+            const heading = document.createElement('h3'); heading.textContent = 'Application conversation';
+            const messages = document.createElement('div'); messages.style.cssText = 'display:grid;gap:8px;max-height:260px;overflow:auto;margin:12px 0';
+            const form = document.createElement('form'); form.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+            const input = document.createElement('input'); input.required = true; input.maxLength = 500; input.placeholder = 'Write a message…'; input.style.cssText = 'flex:1;min-width:180px;padding:11px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--text)';
+            const send = document.createElement('button'); send.type = 'submit'; send.className = 'primary-link'; send.textContent = 'SEND'; send.style.border = '0';
+            form.append(input, send); container.append(heading, messages, form);
+            const threadRef = collection(db, 'applications', applicationId, 'conversation');
+            const stopThread = onSnapshot(query(threadRef, orderBy('createdAt', 'asc'), limit(100)), snap => {
+              messages.replaceChildren();
+              snap.forEach(messageDoc => { const data = messageDoc.data(); const line = document.createElement('p'); line.style.cssText = 'padding:9px 11px;border-radius:8px;background:var(--panel);margin:0'; line.textContent = `${data.senderUsername || 'Player'}: ${data.text || ''}`; messages.append(line); });
+              messages.scrollTop = messages.scrollHeight;
+            }, err => { const line = document.createElement('p'); line.textContent = 'Conversation error: ' + err.message; messages.append(line); });
+            form.onsubmit = async event => {
+              event.preventDefault(); const textValue = input.value.trim(); if (!textValue) return;
+              send.disabled = true;
+              try { await addDoc(threadRef, { uid: user.uid, senderUsername: currentProfile.username, text: textValue, createdAt: serverTimestamp() }); input.value = ''; }
+              catch (error) { status(document.getElementById('applicationInboxStatus'), 'Could not send message: ' + error.message, true); }
+              finally { send.disabled = false; }
+            };
+            return stopThread;
+          };
+
           if (isApplicationReviewer) {
             const appQuery = query(collection(db, 'applications'), limit(100));
             stopApplications = onSnapshot(appQuery, (snapshot) => {
@@ -1036,9 +1066,21 @@
                 const detail = document.createElement('p'); detail.textContent = `Discord: ${data.discordName || '—'} · Mode: ${data.gameMode || '—'} · Favourite server: ${data.favouriteServer || '—'}`;
                 const rankLine = document.createElement('p'); rankLine.textContent = `Ranks — Sword: ${data.ranks?.sword || '—'} · UHC: ${data.ranks?.uhc || '—'} · SMP: ${data.ranks?.smp || '—'} · DiamondSMP: ${data.ranks?.diamondSmp || '—'}`; rankLine.style.cssText = 'font-size:12px;color:var(--muted)';
                 const meta = document.createElement('small'); meta.textContent = `Creator Hub account: ${data.creatorUsername || '—'} · ${data.status || 'New'}`; meta.style.color = 'var(--muted)';
-                card.append(title, detail, rankLine, meta); list.append(card);
+                const actions = document.createElement('div'); actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+                const talk = document.createElement('button'); talk.type='button'; talk.className='primary-link'; talk.textContent='OPEN CONVERSATION'; talk.style.border='0';
+                talk.addEventListener('click', () => { const thread = document.getElementById('creatorApplicationThread'); renderApplicationThread(thread, data.id, data.uid, true); thread.scrollIntoView({behavior:'smooth',block:'nearest'}); });
+                const close = document.createElement('button'); close.type='button'; close.className='primary-link'; close.textContent=data.status === 'Closed' ? 'CLOSED' : 'CLOSE APPLICATION'; close.disabled=data.status === 'Closed'; close.style.cssText='border:1px solid var(--line);background:var(--panel)';
+                close.addEventListener('click', async () => { close.disabled=true; try { await updateDoc(doc(db,'applications',data.id), {status:'Closed', closedAt:serverTimestamp(), closedBy:currentProfile.username}); } catch(error) { status(document.getElementById('applicationInboxStatus'),'Could not close application: '+error.message,true); close.disabled=false; } });
+                actions.append(talk,close); card.append(title,detail,rankLine,meta,actions); list.append(card);
               });
             }, (error) => status(document.getElementById('applicationInboxStatus'), 'Could not load applications: ' + error.message, true));
+          } else {
+            const minePanel = document.getElementById('myApplicationsPanel'); minePanel.hidden = false;
+            stopApplications = onSnapshot(query(collection(db,'applications'), where('uid','==',user.uid), limit(20)), snapshot => {
+              const mine = document.getElementById('myApplicationList'); mine.replaceChildren();
+              if(snapshot.empty){ const note=document.createElement('p'); note.textContent='You have not submitted an application yet.'; mine.append(note); return; }
+              snapshot.forEach(applicationDoc => { const data=applicationDoc.data(); const card=document.createElement('article'); card.style.cssText='padding:13px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);display:grid;gap:8px'; const title=document.createElement('strong'); title.textContent=`${data.gameMode || 'Application'} · ${data.status || 'New'}`; const talk=document.createElement('button'); talk.type='button'; talk.className='primary-link'; talk.textContent='OPEN MESSAGES'; talk.style.border='0'; const thread=document.createElement('div'); thread.hidden=true; talk.addEventListener('click',()=>{thread.hidden=false;renderApplicationThread(thread,applicationDoc.id,user.uid,false);}); card.append(title,talk,thread); mine.append(card); });
+            }, error => status(document.getElementById('applicationStatus'),'Could not load your applications: '+error.message,true));
           }
           authPanel.hidden = true;
           chatPanel.hidden = false;
@@ -1094,7 +1136,9 @@
               const current = entries?.[key] || fallback;
               const card = document.createElement('div');
               card.style.cssText = 'display:grid;grid-template-columns:minmax(110px,1fr) repeat(2,minmax(100px,1fr));gap:10px;align-items:end;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)';
-              const name = document.createElement('strong'); name.textContent = fallback.label; name.style.color = 'var(--accent)'; card.append(name);
+              const identity = document.createElement('div'); identity.style.cssText = 'display:flex;align-items:center;gap:9px;min-width:0';
+              const head = document.createElement('img'); head.alt = `${fallback.label} Minecraft head`; head.src = `https://mc-heads.net/avatar/${encodeURIComponent(fallback.label)}/48`; head.width = 38; head.height = 38; head.style.cssText = 'width:38px;height:38px;image-rendering:pixelated;border-radius:7px;flex:none'; head.onerror = () => { head.style.display='none'; };
+              const name = document.createElement('strong'); name.textContent = fallback.label; name.style.color = 'var(--accent)'; identity.append(head,name); card.append(identity);
               const makeSelect = (category, value) => {
                 const label = document.createElement('label'); label.style.cssText = 'display:grid;gap:5px;font-size:11px;color:var(--muted)'; label.textContent = category;
                 const select = document.createElement('select'); select.dataset.tierUser = key; select.dataset.tierCategory = category === 'Sword PvP' ? 'sword' : 'uhc'; select.disabled = !canEditTierlist;
