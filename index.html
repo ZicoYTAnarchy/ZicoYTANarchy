@@ -668,6 +668,207 @@ input,select,textarea{accent-color:var(--accent)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 
+
+<style id="mobile-first-overhaul">
+/* MOBILE-FIRST PASS — layout only; creator accent variables are intentionally untouched. */
+:root { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+html,body { width:100%; max-width:100%; overflow-x:hidden; }
+body { min-width:320px; }
+img,video,iframe,canvas,svg { max-width:100%; }
+button,input,select,textarea { max-width:100%; }
+button,a { -webkit-tap-highlight-color:transparent; }
+main { min-width:0; }
+.page { min-width:0; width:100%; }
+.page * { min-width:0; }
+.page [style*="grid-template-columns"] { min-width:0; }
+.video-frame iframe { position:absolute; inset:0; width:100%; height:100%; }
+.video-frame { position:relative; }
+.language-panel { max-width:calc(100vw - 24px); }
+.language-panel select,.language-panel button { max-width:100%; }
+#google_translate_element { max-width:100%; overflow:hidden; }
+#google_translate_element select { max-width:100%; }
+#community,#tierlist,#applications { min-width:0; }
+#community .feature-panel,#tierlist .feature-panel,#applications .feature-panel,
+#community #authPanel,#community #chatPanel,#applications .application-panel,
+#applications .application-inbox { min-width:0; max-width:100%; }
+#community form,#applications form { width:100%; min-width:0; }
+#community label,#applications label { min-width:0; }
+#community input,#community textarea,#community select,
+#applications input,#applications textarea,#applications select {
+  width:100%; min-width:0; max-width:100%; font-size:16px!important;
+}
+#community button,#tierlist button,#applications button { min-height:42px; touch-action:manipulation; }
+#messageList,#applicationList,#myApplicationList,#creatorApplicationThread,#tierlistRows {
+  min-width:0; overflow-wrap:anywhere; word-break:break-word;
+}
+#messageList { overscroll-behavior:contain; }
+#tierlistRows > * { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+#applications .application-inbox > *,
+#applications .application-panel > * { min-width:0; max-width:100%; }
+#applications .application-panel label { display:grid; }
+#applications .application-panel input,
+#applications .application-panel select,
+#applications .application-panel textarea { box-sizing:border-box; }
+footer { flex-wrap:wrap; }
+
+/* Small laptops and tablets */
+@media (max-width:900px) {
+  .sidebar { flex-wrap:wrap; }
+  .nav { min-width:0; }
+  main { padding-left:22px; padding-right:22px; }
+  .page[id="zico"] .hero,.page[id="izanarchy"] .hero,.page[id="pawaaz"] .hero {
+    grid-template-columns:minmax(190px,32%) minmax(0,1fr)!important;
+  }
+  .page[id="zico"] .hero-copy,.page[id="izanarchy"] .hero-copy,.page[id="pawaaz"] .hero-copy {
+    padding:clamp(20px,3vw,34px);
+  }
+  .page[id="zico"] h1,.page[id="izanarchy"] h1,.page[id="pawaaz"] h1 {
+    font-size:clamp(38px,6vw,64px); letter-spacing:-2.5px;
+  }
+  .video-grid,.page[id="izanarchy"] .video-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #community { grid-template-columns:minmax(0,1fr)!important; }
+  #community>.hero { grid-column:1!important; }
+  #applications .application-panel { display:block!important; }
+  #applications #applicationForm { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+/* Phones */
+@media (max-width:680px) {
+  html { scroll-padding-top:12px; }
+  .sidebar {
+    position:relative!important; top:auto!important; width:100%!important;
+    min-height:0!important; height:auto!important; padding:12px 13px 10px!important;
+    display:grid!important; grid-template-columns:minmax(0,1fr) auto!important;
+    gap:10px!important; align-items:center!important;
+  }
+  .brand { grid-column:1!important; grid-row:1!important; min-width:0; font-size:15px!important; }
+  .brand-mark { width:32px!important; height:32px!important; flex:0 0 32px; }
+  .language-trigger { grid-column:2!important; grid-row:1!important; width:42px!important; height:42px!important; }
+  .language-panel { position:absolute!important; top:58px!important; left:12px!important; right:12px!important;
+    width:auto!important; max-height:min(72vh,560px)!important; overflow-y:auto!important; z-index:999!important; }
+  .nav {
+    grid-column:1/-1!important; grid-row:2!important; width:100%!important; min-width:0!important;
+    display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:5px!important; justify-content:stretch!important;
+  }
+  .nav button {
+    width:100%!important; min-width:0!important; min-height:46px!important;
+    padding:8px 3px!important; display:flex!important; justify-content:center!important;
+    align-items:center!important; gap:4px!important; border-radius:8px!important;
+    white-space:normal!important; overflow-wrap:anywhere; text-align:center!important;
+    font-size:clamp(8px,2.4vw,10px)!important; line-height:1.15!important;
+  }
+  .nav-index { display:none!important; }
+  main { width:100%!important; padding:0 13px 30px!important; }
+  .topbar { min-height:48px!important; margin:0 0 14px!important; gap:8px!important; }
+  .breadcrumb { min-width:0; font-size:9px!important; letter-spacing:1px!important; overflow-wrap:anywhere; }
+  .topbar-actions { gap:8px!important; }
+  .live-label { font-size:8px!important; letter-spacing:.5px!important; white-space:nowrap; }
+  .live-dot { flex:0 0 7px; }
+  .page[id="zico"] .hero,.page[id="izanarchy"] .hero,.page[id="pawaaz"] .hero {
+    display:flex!important; flex-direction:column!important; min-height:0!important;
+    margin:0 0 25px!important; border-radius:9px!important;
+  }
+  .page[id="zico"] .hero:before,.page[id="izanarchy"] .hero:before,.page[id="pawaaz"] .hero:before {
+    inset:40% 0 0!important;
+  }
+  .page[id="zico"] .avatar,.page[id="izanarchy"] .avatar,.page[id="pawaaz"] .avatar {
+    display:block!important; width:100%!important; height:auto!important; min-height:0!important;
+    aspect-ratio:16/8!important; border:0!important; border-bottom:3px solid var(--accent)!important;
+    font-size:42px!important;
+  }
+  .page[id="zico"] .avatar img,.page[id="izanarchy"] .avatar img,.page[id="pawaaz"] .avatar img {
+    width:100%!important; height:100%!important; object-fit:cover!important;
+  }
+  .page[id="zico"] .hero-copy,.page[id="izanarchy"] .hero-copy,.page[id="pawaaz"] .hero-copy {
+    width:100%!important; padding:22px 18px 24px!important;
+  }
+  .eyebrow { margin-bottom:12px!important; font-size:8px!important; letter-spacing:1.5px!important; }
+  .page[id="zico"] h1,.page[id="izanarchy"] h1,.page[id="pawaaz"] h1 {
+    font-size:clamp(39px,12vw,62px)!important; line-height:.96!important; letter-spacing:-2.6px!important;
+    overflow-wrap:anywhere;
+  }
+  .hero-copy p { margin:13px 0 18px!important; font-size:12px!important; line-height:1.65!important; }
+  .primary-link { min-height:46px!important; max-width:100%; padding:0 14px!important; font-size:9px!important; }
+  .section-head { align-items:flex-start!important; flex-direction:column!important; gap:5px!important; margin-bottom:13px!important; }
+  .section-head h2 { font-size:21px!important; }
+  .section-kicker { font-size:8px!important; }
+  .video-grid,.page[id="izanarchy"] .video-grid {
+    display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:13px!important;
+  }
+  .video-card { width:100%!important; border-radius:8px!important; }
+  .video-frame { width:100%!important; aspect-ratio:16/9!important; }
+  .video-info { padding:13px 14px 15px!important; }
+  .video-info h3 { font-size:15px!important; }
+  .video-info p { font-size:10px!important; }
+  .teaser-badge { top:9px!important; left:9px!important; }
+  #community>.hero,#tierlist>.hero,#applications>.hero {
+    min-height:0!important; margin:0 0 13px!important; padding:23px 18px!important;
+    border-radius:8px!important;
+  }
+  #community>.hero h1,#tierlist>.hero h1,#applications>.hero h1 {
+    font-size:clamp(30px,9vw,48px)!important; line-height:1!important; letter-spacing:-1.8px!important;
+    overflow-wrap:anywhere;
+  }
+  #community>.hero p,#tierlist>.hero p,#applications>.hero p { font-size:12px!important; line-height:1.65!important; }
+  #community { display:flex!important; flex-direction:column!important; gap:12px!important; }
+  #community #authPanel,#community #chatPanel {
+    width:100%!important; padding:16px!important; border-radius:8px!important;
+  }
+  #community #authPanel h3,#community #chatPanel h3 { font-size:20px!important; }
+  #community #messageList { min-height:230px!important; max-height:52vh!important; padding:10px!important; }
+  #community #messageForm { display:grid!important; grid-template-columns:minmax(0,1fr) 76px!important; gap:7px!important; }
+  #community #sendButton { min-width:0!important; width:100%!important; padding-inline:8px!important; }
+  #community #authForm { gap:10px!important; }
+  #tierlist #tierlistPanel { padding:16px!important; border-radius:8px!important; }
+  #tierlist #tierlistRows { gap:7px!important; }
+  #tierlist #tierlistRows>* { padding:11px!important; font-size:12px!important; }
+  #applications .application-panel,#applications .application-inbox {
+    display:block!important; width:100%!important; padding:16px!important; border-radius:8px!important;
+  }
+  #applications #applicationForm {
+    width:100%!important; max-width:none!important; margin-top:15px!important;
+    display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:11px!important;
+  }
+  #applications #applicationForm>* { grid-column:1!important; width:100%!important; }
+  #applications #applicationForm>div { display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:9px!important; padding:12px!important; }
+  #applications #applicationForm>div>* { grid-column:1!important; }
+  #applications #applicationForm button { width:100%!important; justify-self:stretch!important; }
+  #applications #myApplicationsPanel,#applications #applicationInbox { margin-top:13px!important; }
+  #applicationList,#myApplicationList { overflow-wrap:anywhere; }
+  footer { margin-top:28px!important; padding-top:13px!important; flex-direction:column!important; gap:7px!important; font-size:8px!important; }
+}
+
+/* Narrow phones / compact screens */
+@media (max-width:390px) {
+  .sidebar { padding-inline:10px!important; }
+  main { padding-inline:10px!important; }
+  .brand { font-size:13px!important; gap:8px!important; }
+  .nav button { min-height:43px!important; font-size:8px!important; padding-inline:2px!important; }
+  .topbar { align-items:flex-start!important; }
+  .live-label { white-space:normal!important; text-align:right; }
+  .page[id="zico"] .hero-copy,.page[id="izanarchy"] .hero-copy,.page[id="pawaaz"] .hero-copy { padding:18px 15px 20px!important; }
+  #community #messageForm { grid-template-columns:minmax(0,1fr) 65px!important; }
+}
+
+/* Landscape phones: keep the profile compact and usable */
+@media (max-width:760px) and (orientation:landscape) {
+  .sidebar { grid-template-columns:auto 1fr auto!important; }
+  .brand { grid-column:1!important; grid-row:1!important; }
+  .language-trigger { grid-column:3!important; grid-row:1!important; }
+  .nav { grid-column:2!important; grid-row:1!important; grid-template-columns:repeat(3,minmax(0,1fr))!important; }
+  .page[id="zico"] .hero,.page[id="izanarchy"] .hero,.page[id="pawaaz"] .hero {
+    display:grid!important; grid-template-columns:35% minmax(0,1fr)!important;
+  }
+  .page[id="zico"] .avatar,.page[id="izanarchy"] .avatar,.page[id="pawaaz"] .avatar {
+    aspect-ratio:auto!important; height:100%!important; border-bottom:0!important; border-right:3px solid var(--accent)!important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
+}
+</style>
+
 </head>
 <body data-theme="zico">
   <a class="skip-link" href="#main-content">Skip to content</a>
