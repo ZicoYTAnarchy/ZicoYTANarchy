@@ -417,6 +417,257 @@
       #tierlistGrantBox button { width:100%;justify-content:center; }
     }
   </style>
+
+<style id="page-by-page-rebuild">
+/* CREATOR HUB — new composition, original creator identity colours retained */
+:root {
+  --bg:#11151b; --panel:#1b222c; --panel-2:#242e3a;
+  --text:#f4f2ed; --muted:#a3a9b0; --line:rgba(255,255,255,.11);
+  --shadow:0 18px 55px rgba(0,0,0,.24); --radius:16px;
+}
+body[data-theme="zico"] {
+  --bg:#11151b;--panel:#1b222c;--panel-2:#242e3a;
+  --text:#f4f2ed;--muted:#a3a9b0;
+  /* ZICO404 identity colour remains unchanged: #ff3434 */
+  --accent:#ff3434;--accent-soft:rgba(255,52,52,.13);
+  --line:rgba(255,52,52,.22);
+}
+body[data-theme="izanarchy"] {
+  --bg:#11151b;--panel:#1b222c;--panel-2:#242e3a;
+  --text:#f4f2ed;--muted:#a3a9b0;
+  /* IZANARCHY identity colour remains unchanged: #697887 */
+  --accent:#697887;--accent-soft:rgba(105,120,135,.16);
+  --line:rgba(105,120,135,.28);
+}
+body[data-theme="pawaaz"] {
+  --bg:#11151b;--panel:#1b222c;--panel-2:#242e3a;
+  --text:#f4f2ed;--muted:#a3a9b0;
+  /* SargePawZ identity colour remains unchanged: #c18a57 */
+  --accent:#c18a57;--accent-soft:rgba(193,138,87,.14);
+  --line:rgba(193,138,87,.24);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;min-height:100vh;color:var(--text);background:var(--bg);
+ font-family:"DM Sans",sans-serif;
+ background-image:linear-gradient(135deg,rgba(255,255,255,.025) 25%,transparent 25%),
+ linear-gradient(315deg,rgba(255,255,255,.018) 25%,transparent 25%);
+ background-size:34px 34px;background-position:0 0,17px 17px;
+}
+button,a,input,select,textarea{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shell{min-height:100vh}
+.sidebar{
+ position:relative;inset:auto;width:100%;height:auto;min-height:88px;padding:17px clamp(18px,5vw,76px);
+ display:flex;flex-direction:row;align-items:center;gap:clamp(18px,4vw,55px);
+ background:#0b0f14;border:0;border-bottom:1px solid rgba(255,255,255,.1);
+}
+.brand{margin:0;display:flex;align-items:center;gap:12px;white-space:nowrap;font:700 19px "Space Grotesk",sans-serif;letter-spacing:-.7px;color:#f4f2ed}
+.brand-mark{width:37px;height:37px;border-radius:8px;display:grid;place-items:center;color:#fff;background:var(--accent);font-size:16px}
+.brand span:last-child{color:var(--accent)}
+.nav-caption,.side-note{display:none}
+.nav{display:flex;flex:1;align-items:center;justify-content:flex-end;gap:7px}
+.nav button{
+ width:auto;min-height:43px;padding:10px 15px;display:flex;align-items:center;gap:8px;
+ border:1px solid transparent;border-radius:8px;color:#aab1bb;background:transparent;
+ text-align:center;cursor:pointer;font-size:10px;font-weight:800;letter-spacing:1px;
+ transition:.2s ease;
+}
+.nav button:hover{color:#fff;background:#202833}
+.nav button[aria-current="page"]{color:#fff;background:#222b36;border-color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+.nav-index{width:auto;color:var(--accent);font-size:10px}
+main{width:min(1500px,100%);margin:0 auto;padding:0 clamp(18px,5vw,76px) 48px}
+.topbar{
+ min-height:65px;margin:0 0 25px;display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid rgba(255,255,255,.1)
+}
+.breadcrumb{font-size:10px;letter-spacing:1.6px;color:#8e98a4}
+.topbar-actions{display:flex;align-items:center;gap:14px}
+.live-label{font-size:9px;letter-spacing:1.5px;color:#9da6b1}
+.live-dot{width:7px;height:7px;border-radius:2px;background:#67d69c;box-shadow:0 0 0 4px rgba(103,214,156,.1)}
+.page{animation:pageIn .32s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* Creator pages: poster-like profile masthead with a portrait rail */
+.page[id="zico"],.page[id="izanarchy"],.page[id="pawaaz"]{padding-bottom:10px}
+.page[id="zico"] .hero,.page[id="izanarchy"] .hero,.page[id="pawaaz"] .hero{
+ position:relative;display:grid!important;grid-template-columns:minmax(230px,34%) 1fr!important;
+ align-items:stretch;gap:0;min-height:380px;margin:0 0 42px;padding:0;overflow:hidden;
+ border:1px solid rgba(255,255,255,.1);border-radius:4px;
+ background:#202a35;box-shadow:var(--shadow);
+}
+.page[id="zico"] .hero:before,.page[id="izanarchy"] .hero:before,.page[id="pawaaz"] .hero:before{
+ content:"";position:absolute;inset:0 0 0 34%;pointer-events:none;opacity:.34;
+ background:linear-gradient(110deg,transparent 30%,var(--accent-soft)),repeating-linear-gradient(135deg,transparent 0 17px,rgba(255,255,255,.035) 18px 19px);
+}
+.page[id="zico"] .avatar,.page[id="izanarchy"] .avatar,.page[id="pawaaz"] .avatar{
+ position:relative;z-index:1;width:100%;height:100%;min-height:380px;aspect-ratio:auto;
+ overflow:hidden;border:0;border-right:5px solid var(--accent);border-radius:0;
+ background:#151c25;color:var(--accent);display:grid;place-items:center;
+ font:700 70px "Space Grotesk",sans-serif;
+}
+.page[id="zico"] .avatar img,.page[id="izanarchy"] .avatar img{width:100%;height:100%;object-fit:cover}
+.page[id="zico"] .hero-copy,.page[id="izanarchy"] .hero-copy,.page[id="pawaaz"] .hero-copy{
+ position:relative;z-index:2;align-self:center;padding:clamp(28px,5vw,76px);
+}
+.eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 19px;color:var(--accent);font-size:10px;font-weight:900;letter-spacing:2.4px}
+.eyebrow:before{content:"";width:27px;height:3px;background:var(--accent)}
+.page[id="zico"] h1,.page[id="izanarchy"] h1,.page[id="pawaaz"] h1{
+ margin:0;font:700 clamp(46px,7vw,100px)/.9 "Space Grotesk",sans-serif;
+ letter-spacing:-5px;color:#f7f5ef;text-transform:uppercase;
+}
+.hero-copy p{max-width:560px;margin:22px 0 27px;color:#bdc4cc;font-size:14px;line-height:1.85}
+.primary-link{
+ display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:48px;
+ padding:0 20px;border:0;border-radius:3px;color:#11151b;background:var(--accent);
+ font-size:10px;font-weight:900;letter-spacing:1.2px;text-decoration:none;cursor:pointer;
+ transition:transform .2s,filter .2s;
+}
+.primary-link:hover{transform:translateY(-2px);filter:brightness(1.09)}
+.section-head{
+ display:flex;align-items:end;justify-content:space-between;gap:20px;
+ margin:0 0 18px;padding:0 0 13px;border-bottom:2px solid var(--accent);
+}
+.section-head h2{margin:0;color:#f4f2ed;font:700 25px "Space Grotesk",sans-serif;letter-spacing:-.8px}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.section-kicker{color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1.8px}
+.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.video-card{
+ min-width:0;overflow:hidden;border:0;border-radius:4px;background:#1a222c;
+ box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .22s,box-shadow .22s;
+}
+.video-card:hover{transform:translateY(-4px);box-shadow:0 15px 32px rgba(0,0,0,.3)}
+.video-frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#080b0f}
+.video-frame iframe,.video-frame img{display:block;width:100%;height:100%;border:0;object-fit:cover}
+.video-info{padding:16px 17px 19px;border-top:3px solid var(--accent)}
+.video-number{margin:0 0 8px;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1.5px}
+.video-info h3{margin:0;color:#f3f2ee;font:700 16px/1.35 "Space Grotesk",sans-serif}
+.video-info p{margin:8px 0 0;color:#9da7b2;font-size:11px}
+.teaser-badge{position:absolute;top:12px;left:12px;z-index:2;padding:8px 10px;background:var(--accent);color:#10151b;font-size:9px;font-weight:900;letter-spacing:1px;border-radius:2px}
+.page[id="izanarchy"] .video-grid{grid-template-columns:1.35fr 1fr}
+.page[id="izanarchy"] .teaser-card .video-frame{background:#121922}
+.page[id="izanarchy"] .teaser-card .video-frame img{object-fit:cover}
+.page[id="pawaaz"] .section-head{margin-top:0}
+footer{display:flex;justify-content:space-between;gap:20px;margin-top:45px;padding:17px 0 0;border-top:1px solid rgba(255,255,255,.1);color:#89939f;font-size:9px;letter-spacing:1.5px}
+
+/* Community: account panel and live chat are separate dashboard columns */
+#community{display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.5fr);gap:18px;align-items:start}
+#community>.hero{grid-column:1/-1;min-height:190px!important;margin:0 0 5px;padding:36px 42px!important;
+ display:flex!important;align-items:center;border:0;border-left:6px solid #65cdb5;border-radius:3px;background:#202a35}
+#community>.hero .hero-copy{padding:0!important}
+#community>.hero h1,#tierlist>.hero h1,#applications>.hero h1{font-size:clamp(38px,5vw,68px);letter-spacing:-3px}
+#community #authPanel,#community #chatPanel{
+ width:100%;min-width:0;margin:0;padding:24px!important;border:1px solid rgba(255,255,255,.1)!important;
+ border-radius:3px!important;background:#1a222c!important;box-shadow:var(--shadow)
+}
+#community #authPanel h3,#community #chatPanel h3{margin:7px 0 10px;font:700 23px "Space Grotesk",sans-serif;color:#f4f2ed}
+#community #authForm{max-width:none!important}
+#community #authForm label{font-size:11px!important;color:#c0c6ce!important}
+#community input,#community textarea{
+ width:100%;min-height:44px;padding:12px!important;border:1px solid rgba(255,255,255,.13)!important;
+ border-radius:3px!important;background:#10161e!important;color:#f4f2ed!important
+}
+#community #messageList{min-height:320px;max-height:480px;padding:14px!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:3px!important;background:#10161e!important}
+#community #messageForm{display:grid;grid-template-columns:1fr auto;gap:8px}
+#community #sendButton{min-width:85px;border-radius:3px}
+#community .feature-panel button{border-radius:3px}
+
+/* Tierlist: wide competition scoreboard */
+#tierlist>.hero{
+ min-height:220px!important;margin:0 0 18px;padding:35px 42px!important;
+ display:flex!important;align-items:center;border:0;border-bottom:5px solid #a68bd2;
+ border-radius:3px;background:linear-gradient(110deg,#252b3a,#1a202b 68%,#302941)
+}
+#tierlist #tierlistPanel{
+ padding:26px!important;border:1px solid rgba(255,255,255,.1)!important;
+ border-radius:3px!important;background:#1a222c!important;box-shadow:var(--shadow)
+}
+#tierlist #tierlistPanel>h3{margin:8px 0;font:700 25px "Space Grotesk",sans-serif;color:#f4f2ed}
+#tierlist #tierlistRows{display:grid!important;gap:8px!important;margin-top:22px!important}
+#tierlist #tierlistRows>div{
+ min-height:65px;padding:13px 18px!important;display:flex;align-items:center;
+ border:1px solid rgba(255,255,255,.1)!important;border-left:4px solid #647386!important;
+ border-radius:3px!important;background:#111821!important;color:#f4f2ed!important
+}
+#tierlist #tierlistRows>div:nth-child(1){border-left-color:#e5c15f!important}
+#tierlist #tierlistRows>div:nth-child(2){border-left-color:#b9c3cf!important}
+#tierlist #tierlistRows>div:nth-child(3){border-left-color:#bd8b63!important}
+
+/* Applications: recruitment cover + two-column form, with tier choices grouped */
+#applications>.hero{
+ min-height:245px!important;margin:0 0 18px;padding:38px 44px!important;
+ display:flex!important;align-items:center;border:0;border-left:7px solid #83a9d2;
+ border-radius:3px;background:linear-gradient(110deg,#243348,#19232f 70%,#27313d)
+}
+#applications .application-panel{
+ display:grid;grid-template-columns:minmax(180px,.65fr) minmax(0,1.5fr);
+ column-gap:32px;align-items:start;padding:28px!important;
+ border:1px solid rgba(255,255,255,.1)!important;border-radius:3px!important;
+ background:#1a222c!important;box-shadow:var(--shadow)
+}
+#applications .application-panel>.video-number,#applications .application-panel>h3,#applications .application-panel>p{grid-column:1}
+#applications .application-panel>h3{margin:8px 0;font:700 25px "Space Grotesk",sans-serif;color:#f4f2ed}
+#applications #applicationForm{grid-column:2;grid-row:1/5;max-width:none!important;margin:0!important;display:grid!important;grid-template-columns:1fr 1fr;gap:13px!important}
+#applications #applicationForm>label{font-size:11px!important;color:#c0c6ce!important}
+#applications #applicationForm>label:nth-of-type(3),#applications #applicationForm>label:nth-of-type(4){grid-column:1/-1}
+#applications #applicationForm input,#applications #applicationForm select{
+ width:100%;min-height:44px;padding:12px!important;border:1px solid rgba(255,255,255,.13)!important;
+ border-radius:3px!important;background:#10161e!important;color:#f4f2ed!important
+}
+#applications #applicationForm>div{grid-column:1/-1;grid-template-columns:1fr 1fr!important;padding:17px!important;
+ border:1px solid rgba(255,255,255,.1)!important;border-radius:3px!important;background:#111821!important}
+#applications #applicationForm>div strong,#applications #applicationForm>div small{grid-column:1/-1}
+#applications #applicationForm>div label{font-size:11px!important;color:#c0c6ce!important}
+#applications #applicationForm button{grid-column:1/-1;justify-self:start!important}
+#applications .application-inbox{margin-top:18px!important;padding:24px!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:3px!important;background:#1a222c!important}
+#applications .application-inbox h3{font:700 23px "Space Grotesk",sans-serif;color:#f4f2ed}
+
+/* Language menu and controls */
+.language-picker,.language-trigger{border-radius:3px!important}
+.language-panel{background:#1a222c!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:3px!important}
+input,select,textarea{accent-color:var(--accent)}
+@media(max-width:900px){
+ .video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #community{grid-template-columns:1fr}
+ #community>.hero{grid-column:1}
+ #applications .application-panel{grid-template-columns:1fr}
+ #applications .application-panel>*{grid-column:1!important;grid-row:auto!important}
+ #applications #applicationForm{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+ .sidebar{min-height:0;padding:13px 14px;display:grid;grid-template-columns:1fr auto;gap:12px}
+ .brand{grid-column:1;grid-row:1;font-size:16px}
+ .nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .nav button{min-width:0;min-height:41px;justify-content:center;padding:8px 4px;font-size:8px;letter-spacing:.3px}
+ .nav-index{display:none}
+ main{padding:0 14px 35px}
+ .topbar{min-height:52px;margin-bottom:17px}
+ .live-label{font-size:8px;letter-spacing:.7px}
+ .page[id="zico"] .hero,.page[id="izanarchy"] .hero,.page[id="pawaaz"] .hero{
+  grid-template-columns:1fr!important;min-height:0;margin-bottom:29px
+ }
+ .page[id="zico"] .avatar,.page[id="izanarchy"] .avatar,.page[id="pawaaz"] .avatar{
+  width:100%;height:auto;min-height:0;aspect-ratio:16/8;border-right:0;border-bottom:4px solid var(--accent)
+ }
+ .page[id="zico"] .avatar img,.page[id="izanarchy"] .avatar img{object-fit:cover}
+ .page[id="zico"] .hero-copy,.page[id="izanarchy"] .hero-copy,.page[id="pawaaz"] .hero-copy{padding:23px}
+ .page[id="zico"] h1,.page[id="izanarchy"] h1,.page[id="pawaaz"] h1{font-size:clamp(43px,12vw,66px);letter-spacing:-3px}
+ .hero-copy p{margin:15px 0 20px;font-size:12px}
+ .video-grid,.page[id="izanarchy"] .video-grid{grid-template-columns:1fr}
+ .section-head h2{font-size:21px}
+ #community>.hero,#tierlist>.hero,#applications>.hero{padding:25px 22px!important}
+ #community #authPanel,#community #chatPanel{padding:18px!important}
+ #applications .application-panel{padding:19px!important}
+ #applications #applicationForm{grid-template-columns:1fr}
+ #applications #applicationForm>label,#applications #applicationForm>div{grid-column:1!important}
+ #applications #applicationForm>div{grid-template-columns:1fr!important}
+ #applications #applicationForm>div>*{grid-column:1!important}
+ footer{flex-direction:column;gap:8px;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
 </head>
 <body data-theme="zico">
   <a class="skip-link" href="#main-content">Skip to content</a>
